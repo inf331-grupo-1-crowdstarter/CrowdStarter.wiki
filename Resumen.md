@@ -1,1 +1,7 @@
-Objetivos, alcance, usuarios objetivo y qué problema resuelve la aplicación.
+## Objetivos
+
+## Alcance
+
+## Usuarios objetivo
+
+## Problema resuelve la aplicación.
