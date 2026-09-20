@@ -1,0 +1,1 @@
+Diagrama simple, explicación de la estructura del repositorio y decisiones técnicas relevantes.
