@@ -1,1 +1,1 @@
-d
+Objetivos, alcance, usuarios objetivo y qué problema resuelve la aplicación.
