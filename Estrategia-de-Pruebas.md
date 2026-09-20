@@ -1,0 +1,1 @@
+El plan global, metodología adoptada, tipos de pruebas a usar (unitarias, integración, frontend, backend), cobertura esperada y herramientas.
