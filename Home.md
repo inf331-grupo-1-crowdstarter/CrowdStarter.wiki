@@ -1,5 +1,5 @@
 # Índice
-1. **Presentación**
+1. **[Presentación](Presentación)**
 2. **Proyecto**
    * [Resumen](Resumen)
    * [Tecnologías y Stack](Tecnologías-y-Stack)
@@ -7,7 +7,7 @@
    * [Estrategia de Pruebas](Estrategia-de-Pruebas)
    * [Supuestos y Dependencias](Supuestos-y-Dependencias)
    * [Evidencias](Evidencias)
-3. **Instrucciones**
+3. **[Instrucciones](Instrucciones)**
 4. **Entregas**
    * [Entrega 1](Entrega-1)    
    * [Entrega 2](Entrega-2)
