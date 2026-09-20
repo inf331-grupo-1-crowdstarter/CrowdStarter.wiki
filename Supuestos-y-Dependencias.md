@@ -1,0 +1,1 @@
+Condiciones que el equipo asumió para poder desarrollar y los factores externos que pueden limitar o influir en el proyecto.
