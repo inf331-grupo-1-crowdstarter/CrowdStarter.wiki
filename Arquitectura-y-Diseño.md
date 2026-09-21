@@ -1,6 +1,10 @@
 ## Diagrama simple
 La aplicación sigue el patrón arquitectónico MTV (Modelo-Template-Vista), estándar en el framework Django. Este diseño garantiza una estricta separación de responsabilidades entre el almacenamiento de los datos, la lógica de negocio y la interfaz de usuario.
 
+<p align="center">
+  <img width="1000" height="452" alt="Imagen1" src="https://github.com/user-attachments/assets/ec01cdfb-55ee-4d62-bef1-ea9f67048331" />
+</p>
+
 * **Vistas (Views):** Procesan las peticiones del usuario, ejecutan la lógica de negocio (ej. validar si un aporte es posible) y deciden qué información enviar.
 
 * **Modelos (Models):** Definen la estructura de la información (Campañas, Usuarios, Aportes) y se comunican con la base de datos a través del ORM de Django, evitando la escritura de SQL manual.
