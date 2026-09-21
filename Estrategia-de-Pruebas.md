@@ -1,1 +1,8 @@
-El plan global, metodología adoptada, tipos de pruebas a usar (unitarias, integración, frontend, backend), cobertura esperada y herramientas.
+## Plan global
+---
+## Metodología adoptada
+---
+## Tipos de pruebas a usar 
+(unitarias, integración, frontend, backend), 
+---
+## Cobertura esperada y herramientas
