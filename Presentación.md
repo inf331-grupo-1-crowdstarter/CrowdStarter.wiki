@@ -1,4 +1,4 @@
-## Sobre CrodStarter...
+## Qué es CrodStarter?
 -Es una plataforma web de crowdfunding donde personas y organizaciones pueden publicar proyectos y buscar financiamiento directamente desde una comunidad interesada en ayudarlos para hacer sus ideas realidad. A cambio de tal ayuda, un pequeño porcentaje de las acciones son dados a cambio como muestra de agradecimiento. 
 
 ## Propósito Principal
