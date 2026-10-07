@@ -17,8 +17,7 @@ Para la Entrega 1 se desarrollará un MVP que permita:
 - Creación, edición y eliminación de campañas.
 - Registro simulado de aportes.
 - Visualización del progreso de financiamiento.
-
-Funcionalidades como notificaciones, historial de aportes, paneles avanzados, recompensas, pagos reales, recomendaciones e inteligencia artificial quedan fuera del alcance de la Entrega 1 y podrán evaluarse en entregas posteriores.
+> Funcionalidades como notificaciones, historial de aportes, paneles avanzados, recompensas, pagos reales, recomendaciones e inteligencia artificial quedan fuera del alcance de la Entrega 1 y podrán evaluarse en entregas posteriores.
 ---
 ## Usuarios objetivo
 El ecosistema de la plataforma se divide en dos perfiles principales:
