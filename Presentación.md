@@ -1,5 +1,7 @@
-## Qué es CrodStarter?
-Es una plataforma web de crowdfunding donde personas y organizaciones pueden publicar proyectos y buscar financiamiento directamente desde una comunidad interesada en ayudarlos para hacer sus ideas realidad. A cambio de tal ayuda, un pequeño porcentaje de las acciones son dados a cambio como muestra de agradecimiento. 
+¿Qué es CrowdStarter?
+CrowdStarter es una plataforma web de crowdfunding donde personas y organizaciones pueden publicar proyectos y buscar financiamiento directamente de una comunidad interesada en ayudarlos a hacer sus ideas realidad.
+Los usuarios pueden descubrir campañas, conocer sus objetivos y progreso, y realizar aportes simulados para apoyar aquellas iniciativas que les interesen.
+
 <p align="center">
   <img width="824" height="638" alt="tema3" src="https://github.com/user-attachments/assets/82580d3f-6170-41e4-b111-26315db6eaae" />
 </p>
