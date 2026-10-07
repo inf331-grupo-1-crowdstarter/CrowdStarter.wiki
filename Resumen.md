@@ -8,8 +8,16 @@
 * **Garantizar la trazabilidad:** Asegurar un registro transparente de los aportes financieros, el historial de las campañas y las actualizaciones de los creadores para construir un entorno de confianza.
 ---
 ## Alcance
-* El proyecto abarca el diseño e implementación de un sistema web funcional y responsivo que cubre desde el registro de usuarios hasta la gestión completa del ciclo de vida de una campaña (Borrador, Activa, Financiada, No financiada, Finalizada).
-Incluye el desarrollo de paneles de administración para los creadores, pasarelas simuladas de pago, módulos de actualización y sistemas de notificación. Quedan abiertos a la estrategia de cada equipo la definición exacta del modelo de recompensas, las políticas de devolución y la posible integración de inteligencia artificial para potenciar el descubrimiento de proyectos.
+CrowdStarter contempla el desarrollo progresivo de una plataforma web de crowdfunding.
+Para la Entrega 1 se desarrollará un MVP que permita:
+- Registro, inicio y cierre de sesión.
+- Listado de campañas.
+- Búsqueda y filtrado.
+- Visualización del detalle de una campaña.
+- Creación, edición y eliminación de campañas.
+- Registro simulado de aportes.
+- Visualización del progreso de financiamiento.
+Funcionalidades como notificaciones, historial de aportes, paneles avanzados, recompensas, pagos reales, recomendaciones e inteligencia artificial quedan fuera del alcance de la Entrega 1 y podrán evaluarse en entregas posteriores.
 ---
 ## Usuarios objetivo
 El ecosistema de la plataforma se divide en dos perfiles principales:
