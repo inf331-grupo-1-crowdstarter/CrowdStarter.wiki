@@ -73,10 +73,6 @@ Para verificar la configuración de Django:
 python manage.py check
 ```
 
-En la Entrega 1 se obtuvo el siguiente resultado:
-
-**97 pruebas aprobadas y ninguna prueba fallida.**
-
 ## 6. Consideraciones
 
 - La aplicación utiliza SQLite para el almacenamiento local.
