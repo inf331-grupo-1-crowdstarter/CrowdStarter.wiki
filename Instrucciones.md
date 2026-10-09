@@ -27,13 +27,6 @@ python3 -m venv .venv
 source .venv/bin/activate
 ```
 
-En Windows:
-
-```powershell
-py -m venv .venv
-.venv\Scripts\activate
-```
-
 ### Instalar dependencias
 
 ```bash
