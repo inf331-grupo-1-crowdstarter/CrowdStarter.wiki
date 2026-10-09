@@ -13,3 +13,10 @@
 - pytest-django
 - Git y GitHub
 - Jira
+
+## Limitaciones
+
+- Los aportes son simulados.
+- Se utiliza SQLite para el desarrollo local.
+- No se dispone de un porcentaje de cobertura de código medido.
+- El despliegue en producción queda fuera del alcance de la Entrega 1.
