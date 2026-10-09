@@ -7,11 +7,26 @@ Esta página reúne las evidencias del desarrollo y funcionamiento del MVP de Cr
 Se incluyen evidencias de las funcionalidades implementadas, pruebas automatizadas y organización del trabajo mediante Jira y GitHub.
 
 ## 2. Evidencias funcionales
+
+### Registro e inicio de sesión — KAN-4 y KAN-5
+
 <img width="1341" height="764" alt="Captura desde 2026-10-08 21-51-33" src="https://github.com/user-attachments/assets/6894a0f7-072b-4852-9b1e-fb972092ff07" />
 <img width="1341" height="764" alt="Captura desde 2026-10-08 21-51-28" src="https://github.com/user-attachments/assets/fe702042-3c23-47e5-bae3-b6e45ec2d8dd" />
+
+### Creación y edición — KAN-9 y KAN-10
+
 <img width="1341" height="764" alt="Captura desde 2026-10-08 21-51-51" src="https://github.com/user-attachments/assets/1d0464e9-094b-4df3-b21c-8fee52f1a868" />
+
+### Listado y búsqueda de campañas — KAN-6 y KAN-7
+
 <img width="1341" height="764" alt="Captura desde 2026-10-08 21-47-37" src="https://github.com/user-attachments/assets/6fd0c1d7-99eb-49b7-a10f-c9623c7d5af4" />
+
+### Detalle de campaña — KAN-8
+
 <img width="1341" height="764" alt="Captura desde 2026-10-08 21-48-36" src="https://github.com/user-attachments/assets/abef55e1-83e4-4e17-80cd-f91ec219848b" />
+
+### Aportes simulados — KAN-12
+
 <img width="1341" height="764" alt="Captura desde 2026-10-08 21-48-50" src="https://github.com/user-attachments/assets/f757e198-92fa-4e63-8e25-f28395ad4fbc" />
 
 
