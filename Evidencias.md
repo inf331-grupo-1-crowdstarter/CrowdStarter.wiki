@@ -7,6 +7,14 @@ Esta página reúne las evidencias del desarrollo y funcionamiento del MVP de Cr
 Se incluyen evidencias de las funcionalidades implementadas, pruebas automatizadas y organización del trabajo mediante Jira y GitHub.
 
 ## 2. Evidencias funcionales
+<img width="1341" height="764" alt="Captura desde 2026-10-08 21-51-33" src="https://github.com/user-attachments/assets/6894a0f7-072b-4852-9b1e-fb972092ff07" />
+<img width="1341" height="764" alt="Captura desde 2026-10-08 21-51-28" src="https://github.com/user-attachments/assets/fe702042-3c23-47e5-bae3-b6e45ec2d8dd" />
+<img width="1341" height="764" alt="Captura desde 2026-10-08 21-51-51" src="https://github.com/user-attachments/assets/1d0464e9-094b-4df3-b21c-8fee52f1a868" />
+<img width="1341" height="764" alt="Captura desde 2026-10-08 21-47-37" src="https://github.com/user-attachments/assets/6fd0c1d7-99eb-49b7-a10f-c9623c7d5af4" />
+<img width="1341" height="764" alt="Captura desde 2026-10-08 21-48-36" src="https://github.com/user-attachments/assets/abef55e1-83e4-4e17-80cd-f91ec219848b" />
+<img width="1341" height="764" alt="Captura desde 2026-10-08 21-48-50" src="https://github.com/user-attachments/assets/f757e198-92fa-4e63-8e25-f28395ad4fbc" />
+
+
 
 
 ## 3. Evidencias de pruebas automatizadas
@@ -23,6 +31,7 @@ pytest -v
 
 - 97 pruebas aprobadas.
 - 0 pruebas fallidas.
+<img width="852" height="35" alt="Captura desde 2026-10-08 20-37-18" src="https://github.com/user-attachments/assets/c5797c6f-e652-45b6-974c-44a95da09020" />
 
 También se ejecutó la comprobación de Django:
 
@@ -31,10 +40,9 @@ python manage.py check
 ```
 
 Sin problemas reportados.
+.
+<img width="384" height="24" alt="Captura desde 2026-10-08 20-38-13" src="https://github.com/user-attachments/assets/ff93eae2-cd56-4a38-a8c5-a04001c13d3e" />
 
-**Evidencias por incorporar:**
-- Captura de terminal con `97 passed`.
-- Captura de terminal con el resultado de `python manage.py check`.
 
 ## 4. Evidencias de gestión y trazabilidad
 
