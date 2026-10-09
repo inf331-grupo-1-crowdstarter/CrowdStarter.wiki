@@ -106,6 +106,8 @@ La versión correspondiente a esta entrega se identificará mediante:
 
 La versión se publicará desde un commit estable de `main`, acompañada de una GitHub Release con las funcionalidades, resultados de pruebas y limitaciones conocidas.
 
+**Video demostrativo — Entrega 1:** [Ver en YouTube] (https://youtu.be/dKeZFzO4w8g)
+
 ## 10. Conclusión
 
 La Entrega 1 permitió construir el MVP de CrowdStarter, implementando las funcionalidades esenciales para la publicación de campañas y la realización de aportes simulados.
