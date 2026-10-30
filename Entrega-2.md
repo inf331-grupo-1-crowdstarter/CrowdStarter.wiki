@@ -134,7 +134,6 @@ Los casos detallados de cada historia de usuario se documentan en `docs/`.
 | KAN-14 | Historial de aportes |  |
 | KAN-15 | Comentarios en campañas |  |
 | KAN-16 | Actualizaciones del creador |  |
-| KAN-17 | Verificaciones de interfaz *(Task)* |  |
 
 ### 4.3 Resultados
 
