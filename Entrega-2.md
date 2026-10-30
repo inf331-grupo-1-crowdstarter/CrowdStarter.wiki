@@ -118,12 +118,17 @@ Slack recibe mensajes configurados para éxito y fallo en `#ci-crowdstarter`, co
 
 ### 3.2 Ejecuciones registradas
 
-Los registros históricos disponibles indican:
+Las siguientes ejecuciones se identificaron en las notificaciones de Jenkins recibidas en Slack:
 
 | Trabajo | Ejecución | Resultado |
 |---|---|---|
-| Rama KAN-16 y PR #25, commit `5e1b702` | Build #1 de cada trabajo | SUCCESS registrado durante la validación; captura pendiente |
-| Versión final con KAN-17, `3e24902` | Por registrar | Pendiente de comprobar |
+| `main` | [#9](https://chitchat-think-confining.ngrok-free.dev/job/crowdstarter/job/main/9/) | Éxito, notificado en Slack |
+| `PR-40` — Documentación | [#1](https://chitchat-think-confining.ngrok-free.dev/job/crowdstarter/job/PR-40/1/) | Éxito, notificado en Slack |
+| `feature/KAN-17-Mejora-Interfaz` | [#1](https://chitchat-think-confining.ngrok-free.dev/job/crowdstarter/job/feature%252FKAN-17-Mejora-Interfaz/1/) | Éxito, notificado en Slack |
+| `PR-28` | [#1](https://chitchat-think-confining.ngrok-free.dev/job/crowdstarter/job/PR-28/1/) | Fallo, notificado en Slack |
+| `PR-29` | [#1](https://chitchat-think-confining.ngrok-free.dev/job/crowdstarter/job/PR-29/1/) | Fallo, notificado en Slack |
+
+Los enlaces corresponden a los builds indicados en Slack; su disponibilidad depende de que Jenkins y el túnel Ngrok estén activos.
 
 
 ### 3.3 Configuración y ejecución
