@@ -79,16 +79,42 @@ Ngrok permite establecer una conexión entre un servicio que se encuentra en una
 ## 4. Pipeline CI/CD
 
 ### 4.1 Descripción del pipeline
+El pipeline automatiza las verificaciones que deben realizarse sobre CrowdStarter.
+
+Su finalidad es comprobar que el proyecto pueda preparar su entorno, cargar correctamente Django y ejecutar las pruebas sin errores.
+
+Esto ayuda a detectar problemas antes de incorporar cambios a la rama de desarrollo.
 ### 4.2 Configuración del Jenkinsfile
+La configuración del pipeline se encuentra en el archivo Jenkinsfile.
+
+Según la revisión realizada durante el desarrollo, el pipeline contempla la instalación de dependencias desde requirements.txt, la verificación de Django y la ejecución de PyTest.
+
+También genera resultados en formato JUnit y contiene instrucciones para enviar notificaciones a Slack.
 ### 4.3 Activación automática mediante webhook
+La integración entre GitHub y Jenkins está pensada para ejecutar el pipeline cuando se realizan cambios en el repositorio.
+
+El objetivo es que las verificaciones no dependan de que un integrante recuerde iniciarlas manualmente.
+
+Se cuenta con ejecuciones de Jenkins asociadas a ramas y Pull Requests.
 ### 4.4 Etapas del pipeline
+
+El pipeline realiza las siguientes tareas:
+
+* Obtener el código: Jenkins recupera la versión del proyecto que debe verificar.
+* Preparar el entorno: instala las dependencias necesarias para ejecutar CrowdStarter.
+* Verificar Django: comprueba que la configuración de la aplicación no presente errores.
+* Ejecutar pruebas: utiliza PyTest para comprobar el comportamiento del sistema.
+* Publicar resultados: registra la ejecución y genera los resultados de las pruebas.
+* Notificar al equipo: informa el resultado mediante Slack.
 ### 4.5 Resultados de las ejecuciones
 
 ## 5. Integraciones
 
-### 5.1 Integración GitHub — Jenkins
-### 5.2 Integración Jenkins — Slack
-### 5.3 Estados de verificación en GitHub
+### 5.1 GitHub y Jenkins
+
+
+### 5.2 Jenkins y Slack
+
 
 ## 6. Procedimiento de Ejecución
 
@@ -99,21 +125,34 @@ Ngrok permite establecer una conexión entre un servicio que se encuentra en una
 ## 7. Pruebas Automatizadas
 
 ### 7.1 Estrategia de pruebas
+Se continuó utilizando PyTest y pytest-django, herramientas incorporadas durante la primera entrega.
+
+Las pruebas permiten verificar el funcionamiento de la aplicación sin depender exclusivamente de revisiones manuales.
+
+Para las nuevas funcionalidades se consideraron distintos tipos de casos: operaciones correctas, entradas inválidas, valores límite, permisos y seguridad.
+
+También se ejecutan pruebas de regresión para comprobar que los cambios no afecten funcionalidades desarrolladas anteriormente.
 ### 7.2 Pruebas de KAN-13 — Panel del creador
 ### 7.3 Pruebas de KAN-14 — Historial de aportes
 ### 7.4 Pruebas de KAN-15 — Comentarios en campañas
 ### 7.5 Pruebas de KAN-16 — Actualizaciones del creador
-### 7.6 Pruebas de KAN-17 — Mejoras de interfaz y experiencia de usuario
+### 7.6 Verificaciones de KAN-17 — Mejoras de interfaz y experiencia de usuario
 ### 7.7 Ejecución de PyTest mediante Jenkins
 ### 7.8 Resultados de las pruebas
 ### 7.9 Ejecuciones exitosas y fallidas
 
 ## 8. Problemas Encontrados y Soluciones
 
-### 8.1 Problemas de configuración
-### 8.2 Problemas de integración
-### 8.3 Soluciones aplicadas
+### 8.1 Diferencias entre las ramas main y develop
 
+Durante el desarrollo se detectó que main contenía cambios que todavía no estaban incorporados en develop. Para resolverlo se creó una rama de sincronización y se integraron los cambios mediante un merge normal.
+
+### 8.2 Problema con la carga del CSS
+Después de incorporar los cambios visuales, Django no encontraba correctamente el archivo css/app.css.
+
+El problema se resolvió agregando la carpeta static a la configuración STATICFILES_DIRS.
+### 8.3 Archivo de imagen agregado accidentalmente
+Durante la revisión se encontró una imagen de ejemplo que había quedado incorporada al repositorio. Como no formaba parte de los recursos necesarios del proyecto, se eliminó.
 ## 9. Evidencias
 
 ### 9.1 Jenkins configurado
@@ -122,11 +161,14 @@ Ngrok permite establecer una conexión entre un servicio que se encuentra en una
 ### 9.4 Pipeline ejecutado correctamente
 ### 9.5 Resultados de PyTest
 ### 9.6 Notificaciones en Slack
-### 9.7 KAN-13 — Panel del creador
-### 9.8 KAN-14 — Historial de aportes
-### 9.9 KAN-15 — Comentarios en campañas
-### 9.10 KAN-16 — Actualizaciones del creador
-### 9.11 KAN-17 — Mejoras de interfaz y experiencia de usuario
-### 9.12 Tablero Kanban de Jira
+### 9.7 Funcionalidades implementadas
+### 9.8 Tablero Kanban de Jira
 
 ## 10. Conclusiones
+Durante esta entrega avanzamos tanto en el desarrollo de CrowdStarter como en la automatización de sus pruebas.
+
+La incorporación de Jenkins permite ejecutar verificaciones de manera más ordenada y mantener un registro de los resultados. La integración con Slack también facilita la comunicación, ya que el equipo puede recibir notificaciones sobre el estado de los trabajos.
+
+Otro aspecto importante fue el trabajo con ramas y Pull Requests. Al desarrollar varias funcionalidades en paralelo, tuvimos que revisar diferencias entre ramas y comprobar que los cambios pudieran integrarse sin afectar el proyecto.
+
+El proyecto ya cuenta con ejecuciones exitosas de Jenkins y evidencia de notificaciones enviadas a Slack.Esto representa un avance respecto de la primera entrega y deja una base para continuar incorporando funcionalidades con un proceso de integración más controlado.
