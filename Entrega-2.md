@@ -180,7 +180,6 @@ Los casos detallados de cada historia de usuario se documentan en `docs/`.
 | KAN-14, pruebas específicas locales | 6 aprobadas |
 | KAN-15, pruebas locales | 20 específicas y 117 en su suite completa |
 | KAN-16, pruebas locales | 25 específicas y 122 en su suite completa |
-|  |
 | Recepción de notificaciones Slack | Éxitos confirmados. |
 
 Las suites de 117 y 122 corresponden a versiones diferentes. No deben sumarse ni atribuirse a Jenkins o a la versión final integrada.
@@ -267,7 +266,7 @@ El tablero muestra **KAN-13, KAN-14, KAN-15, KAN-16 y KAN-17 en Finalizado**, co
 
 La cápsula debe explicar el alcance de Jenkins, el proyecto y sus dependencias, la infraestructura, el uso del pipeline y los problemas encontrados con sus soluciones.
 
-**GitFlow y Kanban:** el equipo utiliza ramas de funcionalidades y PR. Completar la política de `main`, `develop` y releases y El tablero final se incluye en la sección 6.
+**GitFlow y Kanban:** el equipo utiliza ramas de funcionalidades y PR. Completar la política de `main`, `develop` y releases. El tablero final se incluye en la sección 6.
 
 **Compromisos de la Entrega 1:** indicar cuáles se resolvieron y cuáles continúan pendientes.
 
