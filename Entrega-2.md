@@ -182,8 +182,6 @@ Los casos detallados de cada historia de usuario se documentan en `docs/`.
 | KAN-16, pruebas locales | 25 específicas y 122 en su suite completa |
 | Recepción de notificaciones Slack | Éxitos confirmados. |
 
-Las suites de 117 y 122 corresponden a versiones diferentes. No deben sumarse ni atribuirse a Jenkins o a la versión final integrada.
-
 Jenkins ejecuta `python -m pytest -v --junitxml=reports/pytest.xml` con la configuración de `pytest.ini`. Una ejecución correcta de todas las etapas es el resultado esperado; una prueba fallida o error de configuración debe impedir considerar válido el build.
 
 ---
@@ -219,7 +217,7 @@ Las siguientes capturas permiten revisar la configuración y los resultados de l
 
 ![Resultado de 103 pruebas aprobadas](images/entrega-2/resultado-103-pruebas.jpeg)
 
-La captura muestra **103 pruebas aprobadas**. No incluye nombre del trabajo, número de build, rama ni commit; se conserva como evidencia complementaria y no se atribuye a la versión final con KAN-17.
+La captura muestra **103 pruebas aprobadas**. Evidencia complementaria y no se atribuye a la versión final con KAN-17.
 
 ### GitHub y webhook
 
@@ -229,16 +227,16 @@ La captura muestra **103 pruebas aprobadas**. No incluye nombre del trabajo, nú
 
 ![Notificaciones de éxito de main, KAN-17 y documentación](images/entrega-2/slack-exitos-main-kan17-docs.jpg)
 
-Captura tomada directamente en Slack el 30/10/2026: se observan mensajes de éxito de `main #9`, `PR-40 #1`, la rama KAN-17 y la rama de documentación. Los mensajes contienen enlaces a sus builds. No muestran el SHA ni el detalle de pruebas; no permiten atribuir un conteo de pruebas a esos builds.
+Se observan en slack mensajes de éxito de `main #9`, `PR-40 #1`, la rama KAN-17 y la rama de documentación. Los mensajes contienen enlaces a sus builds. 
 
 ![Notificaciones de fallo de PR #28 y PR #29](images/entrega-2/slack-fallos-pr28-pr29.jpg)
 
-La segunda captura muestra fallos de `PR-28 #1` y `PR-29 #1`, junto con notificaciones exitosas. Demuestra recepción de ambos tipos de resultado. La causa de los fallos requiere consultar los logs de Jenkins.
+La segunda captura muestra fallos de `PR-28 #1` y `PR-29 #1`, junto con notificaciones exitosas. Demuestra recepción de ambos tipos de resultado.
 
 
 ![Notificaciones exitosas de Jenkins en Slack](images/entrega-2/slack-jenkins-exitos.jpeg)
 
-Slack muestra mensajes de éxito para `crowdstarter/develop #1`, `crowdstarter/PR-22 #1`, la rama de KAN-14 en su build #1 y `crowdstarter/PR-24 #1`. Los mensajes incluyen enlaces a Jenkins mediante Ngrok. La captura acredita la recepción de notificaciones de éxito, pero no muestra una ejecución fallida ni el commit final con KAN-17.
+Slack muestra mensajes de éxito para `crowdstarter/develop #1`, `crowdstarter/PR-22 #1`, la rama de KAN-14 en su build #1 y `crowdstarter/PR-24 #1`. Los mensajes incluyen enlaces a Jenkins mediante Ngrok.
 
 ### Funcionalidades y Jira
 
@@ -256,8 +254,7 @@ Slack muestra mensajes de éxito para `crowdstarter/develop #1`, `crowdstarter/P
 
 ![Tablero Jira con las cinco historias y tareas finalizadas](images/entrega-2/jira-kanban-finalizado.png)
 
-El tablero muestra **KAN-13, KAN-14, KAN-15, KAN-16 y KAN-17 en Finalizado**, con cero elementos en Por hacer y En curso en la vista capturada. Esto acredita el estado del tablero mostrado, no el resultado de una ejecución de pruebas.
-
+El tablero muestra **KAN-13, KAN-14, KAN-15, KAN-16 y KAN-17 en Finalizado**, con cero elementos en Por hacer y En curso en la vista capturada.
 ---
 
 ## 7. Video y organización del trabajo
@@ -268,7 +265,6 @@ La cápsula debe explicar el alcance de Jenkins, el proyecto y sus dependencias,
 
 **GitFlow y Kanban:** el equipo utiliza ramas de funcionalidades y PR. Completar la política de `main`, `develop` y releases. El tablero final se incluye en la sección 6.
 
-**Compromisos de la Entrega 1:** indicar cuáles se resolvieron y cuáles continúan pendientes.
 
 ---
 
