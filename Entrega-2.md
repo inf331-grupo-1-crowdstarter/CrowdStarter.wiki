@@ -260,6 +260,7 @@ Slack muestra mensajes de éxito para `crowdstarter/develop #1`, `crowdstarter/P
 ![Tablero Jira con las cinco historias y tareas finalizadas](images/entrega-2/jira-kanban-finalizado.png)
 
 El tablero muestra **KAN-13, KAN-14, KAN-15, KAN-16 y KAN-17 en Finalizado**, con cero elementos en Por hacer y En curso en la vista capturada.
+
 ---
 
 ## 7. Video y organización del trabajo
