@@ -20,16 +20,15 @@ El objetivo es detectar errores antes de integrar cambios, conservar los resulta
 | Gestión del trabajo | Jira Kanban |
 
 El desarrollo continúa utilizando ramas independientes y Pull Requests hacia `develop`. Jenkins permite verificar las versiones del proyecto mediante las instrucciones definidas en el `Jenkinsfile`.
-
 ### Funcionalidades desarrolladas
 
 | Código | Descripción | Estado |
 |---|---|---|
-| **KAN-13** | Panel del creador | Implementada y aprobada |
-| **KAN-14** | Historial de aportes |  Implementada y aprobada |
+| **KAN-13** | Panel del creador | Implementada; PR #36 integrado |
+| **KAN-14** | Historial de aportes | Implementada; PR #37 integrado |
 | **KAN-15** | Comentarios en campañas | Implementada y probada |
-| **KAN-16** | Actualizaciones del creador | Implementada y aprobada |
-| **KAN-17** | Mejoras de interfaz y experiencia de usuario *(Task)* | Implementada y aprobada |
+| **KAN-16** | Actualizaciones del creador | Implementada y probada |
+| **KAN-17** | Mejoras de interfaz y experiencia de usuario *(Task)* | Integrada mediante PR #39 |
  
 **KAN-13** — El panel busca facilitar el acceso a las campañas creadas y a sus datos principales, evitando que el usuario tenga que revisar cada publicación por separado.
 
@@ -39,118 +38,121 @@ El desarrollo continúa utilizando ramas independientes y Pull Requests hacia `d
 
 **KAN-16** — Incorpora publicaciones de novedades para que los creadores informen sobre el avance de sus campañas.
 
-> **Documentación:** Los casos de prueba detallados se agregaron en la carpeta `docs/` del repositorio.
+**KAN-17** — Actualiza la interfaz, navegación y formularios, incorpora categorías y subcategorías y añade la comprobación de migraciones al pipeline.
+
+> **Documentación:** [Casos de prueba y evidencias en docs](https://github.com/inf331-grupo-1-crowdstarter/CrowdStarter/tree/codex/docs-entrega-2/docs), preparados en el PR #40.
+
+**Código fuente:** [Repositorio CrowdStarter](https://github.com/inf331-grupo-1-crowdstarter/CrowdStarter).
 
 ---
 
-## 2. Arquitectura e integración
+## 2. Arquitectura e integración continua
 
 ### 2.1 Componentes
 
 CrowdStarter utiliza **Django** para la lógica de la aplicación y **SQLite** durante el desarrollo local. La interfaz está construida con plantillas HTML, Bootstrap y estilos CSS propios.
 
-El código se almacena en GitHub. Jenkins, ejecutado en un contenedor Docker, corre las verificaciones automatizadas y registra sus resultados. Slack informa al equipo del resultado de cada ejecución.
+El código se almacena en GitHub. Jenkins ejecuta las verificaciones automatizadas y registra sus resultados, mientras que Slack permite informar al equipo sobre las ejecuciones.
 
 ### 2.2 Flujo de integración
 
 ```mermaid
 flowchart TD
     A["Desarrollador"] -->|Push / Pull Request| B["GitHub"]
-    B -->|Webhook| C["Ngrok (URL pública)"]
-    C --> D["Jenkins (contenedor Docker)"]
-    D --> E["Instalar dependencias"]
+    B -->|Webhook| C["Ngrok"]
+    C --> D["Jenkins"]
+    D --> E["Preparar entorno"]
     E --> F["Verificar Django"]
     F --> G["Ejecutar PyTest"]
-    G --> H["Verificar migraciones"]
-    H --> I["Publicar reporte JUnit"]
-    D -->|Estado del build| B
-    D -->|Notificación| J["Slack"]
+    G --> M["Verificar migraciones"]
+    M --> H["Publicar resultados"]
+    D -->|Notificación| I["Slack"]
 ```
 
-Ngrok proporciona una dirección pública para que GitHub pueda enviar el webhook a Jenkins, que corre en una red local. Las notificaciones a Slack y el estado de los builds hacia GitHub salen directamente desde Jenkins, sin pasar por Ngrok.
+Ngrok proporciona una dirección pública para acceder a Jenkins cuando este se encuentra en una red local.
 
 **Infraestructura utilizada:**
 
-| Componente | Dónde corre | Detalle |
-|---|---|---|
-| Aplicación Django | Entorno local de cada integrante | SQLite en desarrollo |
-| Jenkins | Docker Desktop sobre Windows | Imagen `jenkins/jenkins:lts` personalizada con Python 3.13, `python3-pip` y `python3-venv`. Los datos persisten en el volumen `jenkins_home` |
-| Ngrok | PC donde corre Jenkins | Túnel `ngrok http 8080` con dominio gratuito |
-| GitHub | Nube | Repositorio y webhook |
-| Slack | Nube | Workspace `CrowdStarter-Grupo1`, canal `#ci-crowdstarter`, bot `Jenkins CI` |
+La aplicación utiliza Django y SQLite en desarrollo. El agente de Jenkins crea un entorno virtual Python, instala las dependencias de `requirements.txt` y ejecuta las verificaciones. Pytest-django prepara una base independiente para las pruebas.
 
-**Limitación:** como Jenkins corre en un PC local, este debe estar encendido, con Docker Desktop y Ngrok activos, para que el webhook funcione. Una mejora futura es migrarlo a una VM en la nube.
+El agente requiere Python 3, pip, soporte para entornos virtuales y un shell compatible. Jenkins requiere Java y las integraciones de Pipeline, JUnit, GitHub y Slack.
+
+| Dato del entorno | Información por completar |
+|---|---|
+| Aplicación | Equipo o servicio, sistema operativo y procedimiento de inicio |
+| Jenkins | Ubicación, tipo de instalación, URL y versiones de Jenkins y Java |
+| Agente | Sistema operativo y versión de Python |
+| Ngrok | Confirmar uso, puerto de destino y comando de inicio |
+
 
 ### 2.3 Integraciones
 
-| Integración | Función | Cómo se configuró | Evidencia |
-|---|---|---|---|
-| GitHub → Jenkins | Enviar eventos del repositorio mediante webhook | Webhook con payload `https://<url-ngrok>/github-webhook/`, eventos *push* y *pull request* | Captura de Recent Deliveries con respuesta 200 |
-| Jenkins → GitHub | Asociar el resultado (verde/rojo) a ramas y Pull Requests | Credencial con token de GitHub y job Multibranch Pipeline | Captura de un PR o commit con check |
-| Jenkins → Slack | Notificar éxito o fallo de cada ejecución | Plugin Slack Notification, app `Jenkins CI` con token de bot guardado como credencial y `slackSend` en el bloque `post` | Captura de mensajes ✅ y ❌ |
+| Integración | Función | Evidencia |
+|---|---|---|
+| GitHub → Jenkins | Enviar eventos del repositorio mediante webhook | Captura del webhook |
+| Jenkins → GitHub | Asociar verificaciones a ramas y Pull Requests | Captura de un PR |
+| Jenkins → Slack | Notificar el resultado de las ejecuciones | Captura de Slack |
+
 
 ---
 
 ## 3. Pipeline de Jenkins
 
-El archivo `Jenkinsfile`, ubicado en la raíz del repositorio, define las verificaciones automatizadas. Se usa un job **Multibranch Pipeline**, que detecta ramas y Pull Requests y ejecuta el `Jenkinsfile` de cada una.
+El [Jenkinsfile](https://github.com/inf331-grupo-1-crowdstarter/CrowdStarter/blob/3e24902/Jenkinsfile) define las verificaciones automatizadas. El alcance actual es **integración continua**; no contiene una etapa de despliegue automático.
 
 ### 3.1 Etapas del pipeline
 
 | Etapa | Acción |
 |---|---|
-| **Obtención del código** | Automática: Jenkins descarga la rama o el PR antes de la primera etapa |
-| **1. Instalar dependencias** | Crear un entorno virtual (`venv`) e instalar `requirements.txt` |
-| **2. Verificar Django** | `python manage.py check` para validar la configuración |
-| **3. Ejecutar pruebas** | `python -m pytest -v` con reporte `reports/pytest.xml` |
-| **4. Verificar migraciones** | `makemigrations --check --dry-run`: falla si hay cambios en los modelos sin su migración |
+| **1. Obtener código** | Recuperar la versión del proyecto |
+| **2. Preparar entorno** | Instalar dependencias desde `requirements.txt` |
+| **3. Verificar Django** | Comprobar la configuración de la aplicación |
+| **4. Ejecutar pruebas** | Ejecutar PyTest |
+| **5. Verificar migraciones** | Ejecutar `makemigrations --check --dry-run` |
+| **6. Publicar resultados** | Registrar resultados en formato JUnit |
+| **7. Notificar** | Informar el resultado mediante Slack |
 
-Bloques `post` (se ejecutan al terminar el pipeline):
+El pipeline limita cada ejecución a 15 minutos, registra marcas de tiempo y evita ejecuciones concurrentes del mismo trabajo. Los errores de los comandos detienen las etapas siguientes. La publicación JUnit admite un reporte ausente si el proceso falla antes de generar resultados.
 
-| Bloque | Acción |
-|---|---|
-| **always** | Publicar el reporte JUnit en Jenkins |
-| **success / failure** | Enviar un mensaje ✅ o ❌ al canal de Slack |
-
-Opciones del pipeline: `timestamps()`, `disableConcurrentBuilds()` y `timeout` de 15 minutos.
-
-**Nota:** el reporte JUnit se publica siempre, incluso si falla una etapa posterior. Si solo falla *Verificar migraciones*, el reporte mostrará todas las pruebas en verde, pero el build quedará ❌ y Slack avisará del fallo.
+Slack recibe mensajes configurados para éxito y fallo en `#ci-crowdstarter`, con trabajo, número de build, rama y enlace. La recepción de mensajes de éxito y fallo se muestra en las capturas de Slack de la sección 6.
 
 ### 3.2 Ejecuciones registradas
 
+Los registros históricos disponibles indican:
+
 | Trabajo | Ejecución | Resultado |
 |---|---|---|
-| crowdstarter / main | #4 | ✅ 97 pruebas, 0 fallos (disparado por Branch indexing) |
-| crowdstarter / a | #3 | ❌ (describir el motivo del fallo) |
-| (completar) | (número) | (resultado, idealmente un build disparado por *GitHub push*) |
+| Rama KAN-16 y PR #25, commit `5e1b702` | Build #1 de cada trabajo | SUCCESS registrado durante la validación; captura pendiente |
+| Versión final con KAN-17, `3e24902` | Por registrar | Pendiente de comprobar |
+
 
 ### 3.3 Configuración y ejecución
 
+El pipeline puede consultarse desde la interfaz de Jenkins, donde se muestra el historial de ejecuciones y el resultado de cada etapa.
+
 **Para iniciar Jenkins:**
 
-1. Abrir Docker Desktop y esperar a que el motor esté activo.
-2. Ejecutar en PowerShell:
-   ```powershell
-   docker start jenkins
-   ```
-   Si el contenedor no existe:
-   ```powershell
-   docker run -d --name jenkins -p 8080:8080 -p 50000:50000 -v jenkins_home:/var/jenkins_home jenkins-custom
-   ```
-3. Abrir `http://localhost:8080`.
-4. En otra terminal, ejecutar `ngrok http 8080` y dejarla abierta.
+Completar aquí el procedimiento de la instalación real (servicio, contenedor u otro), su URL y el comando de Ngrok si se utiliza.
 
 **Para ejecutar el pipeline manualmente:**
 
-En Jenkins, abrir el job `crowdstarter`, elegir la rama y presionar **Build Now** (▶). Para detectar ramas nuevas, usar **Scan Repository Now**.
+1. Acceder al proyecto CrowdStarter en Jenkins.
+2. Seleccionar la rama o PR correspondiente si se utiliza un proyecto multibranch.
+3. Iniciar una construcción desde el trabajo.
+4. Revisar etapas, consola y reporte de pruebas; comprobar el commit ejecutado.
 
 **Para comprobar el webhook:**
 
-1. Con Ngrok activo, hacer un commit pequeño en una rama.
-2. Verificar que aparezca un build nuevo sin intervención manual, cuyo origen diga *Started by GitHub push*.
-3. En GitHub → Settings → Webhooks → **Recent Deliveries**, confirmar un evento `push` con respuesta 200.
+1. Publicar un cambio autorizado en una rama o PR cubierto por los eventos configurados.
+2. Revisar en GitHub la entrega del webhook, su hora y respuesta.
+3. Comprobar que Jenkins inició automáticamente un build para ese mismo commit.
+4. Revisar el estado en GitHub y la notificación en Slack.
 
-___
+La configuración del webhook y los filtros de ramas deben comprobarse en GitHub y Jenkins; no están definidos únicamente por el Jenkinsfile.
+
+
+---
+
 ## 4. Pruebas automatizadas
 
 ### 4.1 Estrategia
@@ -165,17 +167,25 @@ Los casos detallados de cada historia de usuario se documentan en `docs/`.
 
 | Código | Funcionalidad | Documentación |
 |---|---|---|
-| KAN-13 | Panel del creador |  |
-| KAN-14 | Historial de aportes |  |
-| KAN-15 | Comentarios en campañas |  |
-| KAN-16 | Actualizaciones del creador |  |
+| KAN-13 | Panel del creador | [Casos y resultados](https://github.com/inf331-grupo-1-crowdstarter/CrowdStarter/blob/codex/docs-entrega-2/docs/Pruebas_KAN-13_KAN-14.md) |
+| KAN-14 | Historial de aportes | [Casos y resultados](https://github.com/inf331-grupo-1-crowdstarter/CrowdStarter/blob/codex/docs-entrega-2/docs/Pruebas_KAN-13_KAN-14.md) |
+| KAN-15 | Comentarios en campañas | [Casos y resultados](https://github.com/inf331-grupo-1-crowdstarter/CrowdStarter/blob/codex/docs-entrega-2/docs/KAN-15-casos-de-prueba.md) |
+| KAN-16 | Actualizaciones del creador | [Casos y resultados](https://github.com/inf331-grupo-1-crowdstarter/CrowdStarter/blob/codex/docs-entrega-2/docs/KAN-16-casos-de-prueba.md) |
 
 ### 4.3 Resultados
 
 | Verificación | Resultado |
 |---|---|
-| Simulación local de integración con KAN-15 | 117 pruebas aprobadas |
-| Notificaciones exitosas a Slack | Confirmadas |
+| KAN-13, pruebas específicas locales | 5 aprobadas |
+| KAN-14, pruebas específicas locales | 6 aprobadas |
+| KAN-15, pruebas locales | 20 específicas y 117 en su suite completa |
+| KAN-16, pruebas locales | 25 específicas y 122 en su suite completa |
+|  |
+| Recepción de notificaciones Slack | Éxitos confirmados. |
+
+Las suites de 117 y 122 corresponden a versiones diferentes. No deben sumarse ni atribuirse a Jenkins o a la versión final integrada.
+
+Jenkins ejecuta `python -m pytest -v --junitxml=reports/pytest.xml` con la configuración de `pytest.ini`. Una ejecución correcta de todas las etapas es el resultado esperado; una prueba fallida o error de configuración debe impedir considerar válido el build.
 
 ---
 
@@ -208,7 +218,9 @@ Las siguientes capturas permiten revisar la configuración y los resultados de l
 
 **[INSERTAR CAPTURA: pipeline exitoso]**
 
-**[INSERTAR CAPTURA: resultados de pruebas]**
+![Resultado de 103 pruebas aprobadas](images/entrega-2/resultado-103-pruebas.jpeg)
+
+La captura muestra **103 pruebas aprobadas**. No incluye nombre del trabajo, número de build, rama ni commit; se conserva como evidencia complementaria y no se atribuye a la versión final con KAN-17.
 
 ### GitHub y webhook
 
@@ -216,11 +228,48 @@ Las siguientes capturas permiten revisar la configuración y los resultados de l
 
 ### Notificaciones en Slack
 
-**[INSERTAR CAPTURA: mensajes de Jenkins CI]**
+![Notificaciones de éxito de main, KAN-17 y documentación](images/entrega-2/slack-exitos-main-kan17-docs.jpg)
+
+Captura tomada directamente en Slack el 30/10/2026: se observan mensajes de éxito de `main #9`, `PR-40 #1`, la rama KAN-17 y la rama de documentación. Los mensajes contienen enlaces a sus builds. No muestran el SHA ni el detalle de pruebas; no permiten atribuir un conteo de pruebas a esos builds.
+
+![Notificaciones de fallo de PR #28 y PR #29](images/entrega-2/slack-fallos-pr28-pr29.jpg)
+
+La segunda captura muestra fallos de `PR-28 #1` y `PR-29 #1`, junto con notificaciones exitosas. Demuestra recepción de ambos tipos de resultado. La causa de los fallos requiere consultar los logs de Jenkins.
+
+
+![Notificaciones exitosas de Jenkins en Slack](images/entrega-2/slack-jenkins-exitos.jpeg)
+
+Slack muestra mensajes de éxito para `crowdstarter/develop #1`, `crowdstarter/PR-22 #1`, la rama de KAN-14 en su build #1 y `crowdstarter/PR-24 #1`. Los mensajes incluyen enlaces a Jenkins mediante Ngrok. La captura acredita la recepción de notificaciones de éxito, pero no muestra una ejecución fallida ni el commit final con KAN-17.
 
 ### Funcionalidades y Jira
 
-**[INSERTAR CAPTURAS: funcionalidades implementadas y tablero Kanban]**
+![panel del creador — KAN-13](images/entrega-2/kan13-panel.jpg)
+
+![historial de aportes — KAN-14](images/entrega-2/kan14-historial.jpg)
+
+![comentarios — KAN-15](images/entrega-2/kan15-comentarios.jpg)
+
+![actualizaciones — KAN-16](images/entrega-2/kan16-actualizaciones.jpg)
+
+![Inicio — KAN-17](images/entrega-2/kan17-inicio.jpg)
+
+![Formulario de campaña — KAN-17](images/entrega-2/kan17-formulario.jpg)
+
+![Tablero Jira con las cinco historias y tareas finalizadas](images/entrega-2/jira-kanban-finalizado.png)
+
+El tablero muestra **KAN-13, KAN-14, KAN-15, KAN-16 y KAN-17 en Finalizado**, con cero elementos en Por hacer y En curso en la vista capturada. Esto acredita el estado del tablero mostrado, no el resultado de una ejecución de pruebas.
+
+---
+
+## 7. Video y organización del trabajo
+
+**Video de la Entrega 2:** [AGREGAR ENLACE]
+
+La cápsula debe explicar el alcance de Jenkins, el proyecto y sus dependencias, la infraestructura, el uso del pipeline y los problemas encontrados con sus soluciones.
+
+**GitFlow y Kanban:** el equipo utiliza ramas de funcionalidades y PR. Completar la política de `main`, `develop` y releases y El tablero final se incluye en la sección 6.
+
+**Compromisos de la Entrega 1:** indicar cuáles se resolvieron y cuáles continúan pendientes.
 
 ---
 
