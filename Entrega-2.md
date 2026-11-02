@@ -218,15 +218,11 @@ Las siguientes capturas permiten revisar la configuración y los resultados de l
 
 ### Jenkins y resultados
 
-**[INSERTAR CAPTURA: pipeline exitoso]**
-
 ![Resultado de 103 pruebas aprobadas](images/entrega-2/resultado-103-pruebas.jpeg)
 
 La captura muestra **103 pruebas aprobadas**. Evidencia complementaria y no se atribuye a la versión final con KAN-17.
 
 ### GitHub y webhook
-
-**[INSERTAR CAPTURA: webhook y estado de un Pull Request]**
 
 ### Notificaciones en Slack
 
@@ -265,7 +261,7 @@ El tablero muestra **KAN-13, KAN-14, KAN-15, KAN-16 y KAN-17 en Finalizado**, co
 
 ## 7. Video y organización del trabajo
 
-**Video de la Entrega 2:** [AGREGAR ENLACE]
+**Video de la Entrega 2:** [Video entrega 2](https://youtu.be/hXCo6FFA-T8)
 
 La cápsula debe explicar el alcance de Jenkins, el proyecto y sus dependencias, la infraestructura, el uso del pipeline y los problemas encontrados con sus soluciones.
 
