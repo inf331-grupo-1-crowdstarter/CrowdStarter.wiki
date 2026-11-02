@@ -89,9 +89,9 @@ El agente requiere Python 3, pip, soporte para entornos virtuales y un shell com
 
 | Integración | Función | Evidencia |
 |---|---|---|
-| GitHub → Jenkins | Enviar eventos del repositorio mediante webhook | Captura del webhook |
-| Jenkins → GitHub | Asociar verificaciones a ramas y Pull Requests | Captura de un PR |
-| Jenkins → Slack | Notificar el resultado de las ejecuciones | Captura de Slack |
+| GitHub → Jenkins | Enviar eventos del repositorio mediante webhook | [Captura del webhook](https://github.com/inf331-grupo-1-crowdstarter/CrowdStarter/wiki/Evidencia-del-Flujo-de-Integraci%C3%B3n#integraci%C3%B3n-github--jenkins) |
+| Jenkins → GitHub | Asociar verificaciones a ramas y Pull Requests | [Captura de un PR](https://github.com/inf331-grupo-1-crowdstarter/CrowdStarter/wiki/Evidencia-del-Flujo-de-Integraci%C3%B3n#integraci%C3%B3n-jenkins--github) |
+| Jenkins → Slack | Notificar el resultado de las ejecuciones | [Captura de Slack](https://github.com/inf331-grupo-1-crowdstarter/CrowdStarter/wiki/Evidencia-del-Flujo-de-Integraci%C3%B3n#integraci%C3%B3n-jenkins--slack) |
 
 
 ---
