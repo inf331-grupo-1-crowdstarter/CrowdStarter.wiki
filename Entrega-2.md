@@ -155,16 +155,11 @@ En Jenkins, abrir el job `crowdstarter`, elegir la rama y presionar **Build Now*
 
 **Para comprobar el webhook:**
 
-1. Con Ngrok activo, hacer un commit pequeño en una rama.
-2. Verificar que aparezca un build nuevo sin intervención manual, cuyo origen diga *Started by GitHub push*.
-3. En GitHub → Settings → Webhooks → **Recent Deliveries**, confirmar un evento `push` con respuesta 200.
-
-**Para comprobar el webhook:**
-
-1. Publicar un cambio autorizado en una rama o PR cubierto por los eventos configurados.
-2. Revisar en GitHub la entrega del webhook, su hora y respuesta.
-3. Comprobar que Jenkins inició automáticamente un build para ese mismo commit.
-4. Revisar el estado en GitHub y la notificación en Slack.
+1. Iniciar Jenkins y mantener Ngrok activo.
+2. Hacer un commit pequeño en una rama de trabajo y publicarlo mediante `git push`.
+3. En GitHub → Settings → Webhooks → Recent Deliveries, comprobar que el evento `push` recibió una respuesta HTTP 200.
+4. Verificar que Jenkins inició automáticamente una ejecución para ese mismo commit y revisar su causa de inicio.
+5. Comprobar el resultado en GitHub y la notificación correspondiente en Slack.
 
 La configuración del webhook y los filtros de ramas deben comprobarse en GitHub y Jenkins; no están definidos únicamente por el Jenkinsfile.
 
