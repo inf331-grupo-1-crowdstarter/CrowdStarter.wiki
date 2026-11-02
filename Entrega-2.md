@@ -211,59 +211,81 @@ Jenkins ejecuta `python -m pytest -v --junitxml=reports/pytest.xml` con la confi
 
 ## 6. Evidencias
 
-Las siguientes capturas permiten revisar la configuración y los resultados de la entrega.
+Las evidencias se organizan por el flujo de integración, los resultados de pruebas, las funcionalidades y su seguimiento.
 
-| Evidencia | Descripción |
-|---|---|
-| **Jenkins** | Configuración del proyecto y trabajos disponibles |
-| **Webhook de GitHub** | Configuración y entregas recientes |
-| **Jenkinsfile** | Etapas definidas para el pipeline |
-| **Pipeline exitoso** | Ejecución completa sin errores |
-| **Resultados de PyTest** | Pruebas ejecutadas y aprobadas |
-| **Slack** | Notificaciones enviadas por Jenkins CI |
-| **Funcionalidades** | Capturas de KAN-13, KAN-14, KAN-15 y KAN-16 |
-| **Jira Kanban** | Estado de las historias de usuario y tareas |
+### 6.1 Automatización e integraciones
 
-### Jenkins y resultados
+**GitHub → Jenkins**
 
-![Resultado de 103 pruebas aprobadas](images/entrega-2/resultado-103-pruebas.jpeg)
+El webhook está configurado para eventos `push` y `pull_request`. La captura muestra una última entrega exitosa al destino expuesto mediante Ngrok.
 
-La captura muestra **103 pruebas aprobadas**. Evidencia complementaria y no se atribuye a la versión final con KAN-17.
+![Webhook de GitHub configurado para push y Pull Request](https://github.com/user-attachments/assets/2f235038-9b1c-4990-a9bd-c1a36ba39edd)
 
-### GitHub y webhook
+Jenkins utiliza el [pipeline definido en el repositorio](https://github.com/inf331-grupo-1-crowdstarter/CrowdStarter/blob/3e24902/Jenkinsfile). Los trabajos y enlaces a sus ejecuciones se encuentran en la sección 3.2. La captura del webhook no identifica por sí sola qué build se inició.
 
-### Notificaciones en Slack
+**Jenkins → Slack: ejecución exitosa**
 
-![Notificaciones de éxito de main, KAN-17 y documentación](images/entrega-2/slack-exitos-main-kan17-docs.jpg)
+Los mensajes confirman la recepción de resultados exitosos para `main #9`, `PR-40 #1`, KAN-17 y la rama de documentación, con enlaces a sus builds.
 
-Se observan en slack mensajes de éxito de `main #9`, `PR-40 #1`, la rama KAN-17 y la rama de documentación. Los mensajes contienen enlaces a sus builds. 
+![Notificaciones de ejecuciones exitosas](images/entrega-2/slack-exitos-main-kan17-docs.jpg)
 
-![Notificaciones de fallo de PR #28 y PR #29](images/entrega-2/slack-fallos-pr28-pr29.jpg)
+**Jenkins → Slack: ejecución fallida**
 
-La segunda captura muestra fallos de `PR-28 #1` y `PR-29 #1`, junto con notificaciones exitosas. Demuestra recepción de ambos tipos de resultado.
+Los avisos de `PR-28 #1` y `PR-29 #1` muestran que también se notifican los fallos. Su causa se consulta en los logs de cada build.
 
+![Notificaciones de ejecuciones fallidas](images/entrega-2/slack-fallos-pr28-pr29.jpg)
 
-![Notificaciones exitosas de Jenkins en Slack](images/entrega-2/slack-jenkins-exitos.jpeg)
+### 6.2 Resultado de la suite completa
 
-Slack muestra mensajes de éxito para `crowdstarter/develop #1`, `crowdstarter/PR-22 #1`, la rama de KAN-14 en su build #1 y `crowdstarter/PR-24 #1`. Los mensajes incluyen enlaces a Jenkins mediante Ngrok.
+La ejecución **local del 01/11/2026** sobre `origin/main`, commit `24c7756a9c352eb64ea39791f39203f60e331526`, obtuvo **153 pruebas aprobadas en 34,54 segundos**, sin fallos.
 
-### Funcionalidades y Jira
+Se ejecutó `python -m pytest -v --color=no` sobre una copia aislada del código, sin modificar la base de desarrollo.
 
-![panel del creador — KAN-13](images/entrega-2/kan13-panel.jpg)
+![Suite completa: 153 pruebas aprobadas](images/entrega-2/pytest-final.jpg)
 
-![historial de aportes — KAN-14](images/entrega-2/kan14-historial.jpg)
+La imagen presenta un extracto del registro real en HTML. Es evidencia de una ejecución local, no de Jenkins. [Consultar el registro completo](https://raw.githubusercontent.com/wiki/inf331-grupo-1-crowdstarter/CrowdStarter/images/entrega-2/pytest-final.txt).
 
-![comentarios — KAN-15](images/entrega-2/kan15-comentarios.jpg)
+### 6.3 Funcionalidades implementadas
 
-![actualizaciones — KAN-16](images/entrega-2/kan16-actualizaciones.jpg)
+Las capturas muestran la interfaz con KAN-17 integrado, utilizando datos ficticios de demostración.
 
-![Inicio — KAN-17](images/entrega-2/kan17-inicio.jpg)
+**KAN-13 — Panel del creador**
+
+El panel reúne las campañas del creador, incluidos los borradores, con su recaudación, meta y accesos para ver, editar o eliminar.
+
+![Panel del creador — KAN-13](images/entrega-2/kan13-panel.jpg)
+
+**KAN-14 — Historial de aportes**
+
+El historial muestra los aportes del usuario, su monto y fecha, junto con el enlace a la campaña correspondiente.
+
+![Historial de aportes — KAN-14](images/entrega-2/kan14-historial.jpg)
+
+**KAN-15 — Comentarios en campañas**
+
+La sección permite consultar comentarios y muestra el formulario de publicación y la opción de eliminar un comentario propio.
+
+![Comentarios — KAN-15](images/entrega-2/kan15-comentarios.jpg)
+
+**KAN-16 — Actualizaciones del creador**
+
+El detalle presenta los avances de la campaña y las acciones del creador para publicar, editar y eliminar actualizaciones.
+
+![Actualizaciones del creador — KAN-16](images/entrega-2/kan16-actualizaciones.jpg)
+
+**KAN-17 — Interfaz y formularios**
+
+La página de inicio presenta los accesos principales y las campañas. El formulario incorpora los campos de categoría y subcategoría.
+
+![Página de inicio — KAN-17](images/entrega-2/kan17-inicio.jpg)
 
 ![Formulario de campaña — KAN-17](images/entrega-2/kan17-formulario.jpg)
 
-![Tablero Jira con las cinco historias y tareas finalizadas](images/entrega-2/jira-kanban-finalizado.png)
+### 6.4 Seguimiento en Jira
 
-El tablero muestra **KAN-13, KAN-14, KAN-15, KAN-16 y KAN-17 en Finalizado**, con cero elementos en Por hacer y En curso en la vista capturada.
+El tablero muestra **KAN-13, KAN-14, KAN-15, KAN-16 y KAN-17 en Finalizado**, sin elementos en Por hacer ni En curso en la vista capturada.
+
+![Tablero Kanban con las cinco historias y tareas finalizadas](images/entrega-2/jira-kanban-finalizado.png)
 
 ---
 
