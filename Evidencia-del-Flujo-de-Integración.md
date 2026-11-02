@@ -25,5 +25,3 @@
   <img src="https://github.com/user-attachments/assets/5d88c130-e30e-4729-be6c-f4c88807fc1d" width="1000" alt="Vista Slack">
 </p>
 
-
-[![Texto alternativo](URL_DE_LA_IMAGEN)](Nombre-de-la-Pagina#nombre-de-la-sección)
