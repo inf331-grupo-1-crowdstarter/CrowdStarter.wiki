@@ -274,12 +274,23 @@ El tablero muestra **KAN-13, KAN-14, KAN-15, KAN-16 y KAN-17 en Finalizado**, co
 
 ## 7. Video y organización del trabajo
 
-**Video de la Entrega 2:** [Video entrega 2](https://youtu.be/hXCo6FFA-T8)
+### 7.1 Video de la entrega
 
-La cápsula debe explicar el alcance de Jenkins, el proyecto y sus dependencias, la infraestructura, el uso del pipeline y los problemas encontrados con sus soluciones.
+**[Ver video de la Entrega 2](https://youtu.be/hXCo6FFA-T8)**
 
-**GitFlow y Kanban:** el equipo utiliza ramas de funcionalidades y PR. Completar la política de `main`, `develop` y releases. El tablero final se incluye en la sección 6.
+### 7.2 Control de versiones e integración
 
+Las funcionalidades se desarrollaron en ramas independientes, identificadas por su historia o tarea de Jira. Los cambios se presentaron mediante Pull Requests para revisar las modificaciones y consultar los resultados de Jenkins antes de integrarlos.
+
+Durante el desarrollo se trabajó con `main` y `develop`. Las diferencias entre ambas ramas se abordaron mediante una rama de sincronización y un Pull Request. La versión con KAN-13, KAN-14, KAN-16 y las mejoras de KAN-17 se incorporó a `main` mediante los PR #36, #37, #38 y #39, respectivamente.
+
+El historial de commits y Pull Requests permite relacionar cada modificación con su funcionalidad y conservar la trazabilidad de las integraciones.
+
+### 7.3 Seguimiento con Kanban
+
+Las historias y tareas se organizaron en Jira mediante las columnas **Por hacer**, **En curso** y **Finalizado**. Cada elemento identifica la funcionalidad y permite consultar su avance.
+
+El tablero incluido en la sección 6.4 muestra KAN-13, KAN-14, KAN-15, KAN-16 y KAN-17 en **Finalizado**. Las pruebas y capturas de cada funcionalidad complementan este seguimiento.
 
 ---
 
