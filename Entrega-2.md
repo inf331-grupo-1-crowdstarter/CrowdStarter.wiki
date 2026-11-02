@@ -68,22 +68,22 @@ flowchart TD
     M --> H["Publicar resultados"]
     D -->|Notificación| I["Slack"]
 ```
-
-Ngrok proporciona una dirección pública para acceder a Jenkins cuando este se encuentra en una red local.
+Ngrok proporciona una dirección pública para que GitHub pueda enviar el webhook a Jenkins, que corre en una red local. El estado de los builds hacia GitHub y las notificaciones a Slack salen directamente desde Jenkins, sin pasar por Ngrok.
 
 **Infraestructura utilizada:**
 
-La aplicación utiliza Django y SQLite en desarrollo. El agente de Jenkins crea un entorno virtual Python, instala las dependencias de `requirements.txt` y ejecuta las verificaciones. Pytest-django prepara una base independiente para las pruebas.
+La aplicación utiliza Django y SQLite en desarrollo. Jenkins ejecuta cada build en un entorno virtual Python (`venv`) creado dentro del workspace: instala las dependencias de `requirements.txt` y ejecuta las verificaciones. `pytest-django` prepara una base de datos independiente para las pruebas, por lo que no se usa la base de desarrollo.
 
-El agente requiere Python 3, pip, soporte para entornos virtuales y un shell compatible. Jenkins requiere Java y las integraciones de Pipeline, JUnit, GitHub y Slack.
+Jenkins corre en un contenedor Docker con una imagen personalizada que agrega Python 3, `pip` y soporte para entornos virtuales. Usa los plugins Pipeline, JUnit, Timestamper, GitHub Branch Source y Slack Notification.
 
-| Dato del entorno | Información por completar |
+| Dato del entorno | Información |
 |---|---|
-| Aplicación | Equipo o servicio, sistema operativo y procedimiento de inicio |
-| Jenkins | Ubicación, tipo de instalación, URL y versiones de Jenkins y Java |
-| Agente | Sistema operativo y versión de Python |
-| Ngrok | Confirmar uso, puerto de destino y comando de inicio |
+| Aplicación | Django + SQLite; corre en el entorno local de cada integrante y en el pipeline solo para pruebas (sin despliegue en servidor) |
+| Jenkins | Contenedor Docker en Docker Desktop sobre Windows; imagen `jenkins/jenkins:lts` personalizada; puerto 8080; datos en el volumen `jenkins_home`; URL pública vía Ngrok |
+| Agente | El mismo contenedor de Jenkins (`agent any`), Linux (Debian) con Python 3.13 |
+| Ngrok | Se usa para el webhook; destino `localhost:8080`; comando `ngrok http 8080` |
 
+**Limitación:** Jenkins depende de que el PC esté encendido, con Docker Desktop y Ngrok activos. Si Ngrok está apagado, el webhook falla (`ERR_NGROK_3200`) y los builds solo se ejecutan por el escaneo periódico. Una mejora futura es migrar Jenkins a una VM en la nube.
 
 ### 2.3 Integraciones
 
@@ -137,14 +137,27 @@ El pipeline puede consultarse desde la interfaz de Jenkins, donde se muestra el 
 
 **Para iniciar Jenkins:**
 
-Completar aquí el procedimiento de la instalación real (servicio, contenedor u otro), su URL y el comando de Ngrok si se utiliza.
+1. Abrir Docker Desktop y esperar a que el motor esté activo.
+2. Ejecutar en PowerShell:
+   ```powershell
+   docker start jenkins
+   ```
+   Si el contenedor no existe:
+   ```powershell
+   docker run -d --name jenkins -p 8080:8080 -p 50000:50000 -v jenkins_home:/var/jenkins_home jenkins-custom
+   ```
+3. Abrir `http://localhost:8080`.
+4. En otra terminal, ejecutar `ngrok http 8080` y dejarla abierta.
 
 **Para ejecutar el pipeline manualmente:**
 
-1. Acceder al proyecto CrowdStarter en Jenkins.
-2. Seleccionar la rama o PR correspondiente si se utiliza un proyecto multibranch.
-3. Iniciar una construcción desde el trabajo.
-4. Revisar etapas, consola y reporte de pruebas; comprobar el commit ejecutado.
+En Jenkins, abrir el job `crowdstarter`, elegir la rama y presionar **Build Now** (▶). Para detectar ramas nuevas, usar **Scan Repository Now**.
+
+**Para comprobar el webhook:**
+
+1. Con Ngrok activo, hacer un commit pequeño en una rama.
+2. Verificar que aparezca un build nuevo sin intervención manual, cuyo origen diga *Started by GitHub push*.
+3. En GitHub → Settings → Webhooks → **Recent Deliveries**, confirmar un evento `push` con respuesta 200.
 
 **Para comprobar el webhook:**
 
