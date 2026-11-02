@@ -221,7 +221,7 @@ El webhook está configurado para eventos `push` y `pull_request`. La captura mu
 
 ![Webhook de GitHub configurado para push y Pull Request](https://github.com/user-attachments/assets/2f235038-9b1c-4990-a9bd-c1a36ba39edd)
 
-Jenkins utiliza el [pipeline definido en el repositorio](https://github.com/inf331-grupo-1-crowdstarter/CrowdStarter/blob/3e24902/Jenkinsfile). Los trabajos y enlaces a sus ejecuciones se encuentran en la sección 3.2. La captura del webhook no identifica por sí sola qué build se inició.
+Jenkins utiliza el [pipeline definido en el repositorio](https://github.com/inf331-grupo-1-crowdstarter/CrowdStarter/blob/3e24902/Jenkinsfile). Los trabajos y enlaces a sus ejecuciones se encuentran en la sección 3.2.
 
 **Jenkins → Slack: ejecución exitosa**
 
@@ -237,9 +237,7 @@ Los avisos de `PR-28 #1` y `PR-29 #1` muestran que también se notifican los fal
 
 ### 6.2 Resultado de la suite completa
 
-La ejecución **local del 01/11/2026** sobre `origin/main`, commit `24c7756a9c352eb64ea39791f39203f60e331526`, obtuvo **153 pruebas aprobadas en 34,54 segundos**, sin fallos.
-
-Se ejecutó `python -m pytest -v --color=no` sobre una copia aislada del código, sin modificar la base de desarrollo.
+La ejecución sobre `origin/main`, obtuvo **153 pruebas aprobadas en 34,54 segundos**, sin fallos.
 
 ![Suite completa: 153 pruebas aprobadas](images/entrega-2/pytest-final.jpg)
 
