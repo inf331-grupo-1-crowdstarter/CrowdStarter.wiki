@@ -135,7 +135,7 @@ python -m pytest e2e -v
 Remove-Item Env:BASE_URL
 ```
 
-Sin la variable, se utiliza un puerto libre automáticamente. Si se define, admite HTTP, `localhost` o `127.0.0.1`, y un puerto explícito entre 1 y 65535. No admite rutas adicionales, credenciales, consultas ni fragmentos. El puerto debe estar libre; si está ocupado, las pruebas fallan al iniciar su servidor.
+Sin la variable, se utiliza un puerto libre automáticamente. Si se define, admite HTTP, `localhost` o `127.0.0.1`, y un puerto explícito entre 1 y 65535. El puerto debe estar libre; si está ocupado, las pruebas fallan al iniciar su servidor.
 
 Esta implementación configura el servidor aislado de PyTest; no conecta las fixtures con una aplicación ya desplegada. El navegador y el servidor deben poder comunicarse en el mismo entorno local. Tampoco se deben definir direcciones contradictorias mediante `--liveserver` o `DJANGO_LIVE_TEST_SERVER_ADDRESS`.
 
@@ -145,7 +145,7 @@ Esta implementación configura el servidor aislado de PyTest; no conecta las fix
 python -m pytest e2e -v --junitxml=reports/e2e-junit.xml --html=reports/e2e.html --self-contained-html
 ```
 
-El XML registra los resultados y el HTML permite revisarlos en el navegador. Si falla la ejecución de un caso y su página está disponible, el hook guarda una captura en `reports/screenshots/`. Un error al iniciar el navegador puede impedir generar una captura; en ese caso se debe revisar el registro del error.
+El XML registra los resultados y el HTML permite revisarlos en el navegador. Si falla la ejecución de un caso y su página está disponible, el hook guarda una captura en `reports/screenshots/`.
 
 ---
 
