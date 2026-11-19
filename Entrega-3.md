@@ -5,8 +5,6 @@ En esta entrega incorporamos pruebas de extremo a extremo (**E2E**) para comprob
 
 El objetivo es detectar errores visibles para el usuario, conservar los resultados y notificar al equipo cuando una ejecución termina correctamente o falla.
 
-> **Estado de la entrega:** 12 E2E y 165 pruebas completas aprobadas localmente. Jenkins aprobó el commit `bdcad27` en **PR-46 #1**, con notificación en Slack. Las siete tareas de Jira están registradas. Quedan por completar el video, los logs detallados de CI y la verificación de la versión final integrada.
-
 ---
 
 ## 1. Objetivo de la Entrega 3
@@ -28,7 +26,7 @@ El alcance es comprobar las funcionalidades existentes mediante **12 casos E2E**
 
 **Código fuente:** [Repositorio CrowdStarter](https://github.com/inf331-grupo-1-crowdstarter/CrowdStarter).
 
-**Cambios de configuración:** [PR #46 — BASE_URL y limpieza de reportes](https://github.com/inf331-grupo-1-crowdstarter/CrowdStarter/pull/46).
+**Versión entregada:** rama `main`, commit [`3afa261`](https://github.com/inf331-grupo-1-crowdstarter/CrowdStarter/commit/3afa261d9dce24dd7602b73f248d13620154a892), con resultado exitoso de Jenkins en [main #4](https://chitchat-think-confining.ngrok-free.dev/job/crowdstarter/job/main/4/). La integración final se realizó mediante el [PR #49](https://github.com/inf331-grupo-1-crowdstarter/CrowdStarter/pull/49).
 
 ---
 
@@ -50,7 +48,7 @@ El servidor `live_server` se inicia durante las pruebas y comparte esa base temp
 
 Las campañas de las fixtures tienen una fecha límite de 30 días desde la ejecución. Los aportes son simulados y no usan una pasarela de pago real. PyTest y sus fixtures administran el cierre del servidor, los contextos del navegador y los recursos de prueba.
 
-**Archivos:** [Casos E2E](https://github.com/inf331-grupo-1-crowdstarter/CrowdStarter/blob/a3783998c4d2bfbf97cbdee741e906c5bf496a77/e2e/test_critical_flows.py) · [Fixtures y BASE_URL](https://github.com/inf331-grupo-1-crowdstarter/CrowdStarter/blob/a3783998c4d2bfbf97cbdee741e906c5bf496a77/e2e/conftest.py).
+**Archivos:** [Casos E2E](https://github.com/inf331-grupo-1-crowdstarter/CrowdStarter/blob/3afa261d9dce24dd7602b73f248d13620154a892/e2e/test_critical_flows.py) · [Fixtures y BASE_URL](https://github.com/inf331-grupo-1-crowdstarter/CrowdStarter/blob/3afa261d9dce24dd7602b73f248d13620154a892/e2e/conftest.py).
 
 ---
 
@@ -73,7 +71,7 @@ Cada caso prepara sus datos y realiza las acciones evaluadas mediante el navegad
 | **E2E-11** | Publicar y eliminar un comentario propio | El comentario aparece al publicar y desaparece al eliminar |
 | **E2E-12** | Publicar, editar y eliminar una actualización como creador | El contenido aparece, cambia su título y desaparece al eliminar |
 
-Los casos cubren registro, acceso, campañas, aportes, historial, panel, comentarios y actualizaciones. La búsqueda E2E comprueba texto; no se presenta como cobertura completa de todos los filtros o de todas las validaciones y permisos, que también cuentan con pruebas Django.
+Los casos cubren registro, acceso, campañas, aportes, historial, panel, comentarios y actualizaciones. La búsqueda E2E comprueba coincidencias de texto y ausencia de resultados. Las pruebas Django complementan la cobertura de validaciones y permisos.
 
 ---
 
@@ -153,7 +151,7 @@ El XML registra los resultados y el HTML permite revisarlos en el navegador. Si 
 
 ### 5.1 Etapas del pipeline
 
-El [Jenkinsfile de esta revisión](https://github.com/inf331-grupo-1-crowdstarter/CrowdStarter/blob/bdcad275f59318f337048b1cf9bf9b117febdf7a/Jenkinsfile) incluye:
+El [Jenkinsfile de esta revisión](https://github.com/inf331-grupo-1-crowdstarter/CrowdStarter/blob/3afa261d9dce24dd7602b73f248d13620154a892/Jenkinsfile) incluye:
 
 | Etapa | Acción |
 |---|---|
@@ -169,127 +167,125 @@ El pipeline tiene un límite de 20 minutos, registra marcas de tiempo y evita ej
 
 ### 5.2 Disparadores y entorno
 
-El Jenkinsfile declara `githubPush()`. Para demostrar el inicio automático también deben estar operativos el webhook, Ngrok y el descubrimiento de la rama o PR en Jenkins. Una ejecución iniciada con **Build Now** sirve para diagnosticar, pero no demuestra el disparo automático desde GitHub.
+El Jenkinsfile declara `githubPush()` y el trabajo multibranch detecta ramas y Pull Requests. GitHub envía los eventos mediante un webhook hacia Jenkins, expuesto con Ngrok. La evidencia incluye un evento de apertura del PR #45 que programa su build y un evento push que inicia la ejecución de la rama de demostración.
 
-`PLAYWRIGHT_BROWSERS_PATH` guarda los navegadores bajo el directorio de Jenkins. El agente también necesita las bibliotecas del sistema de Chromium. El build PR-46 #1 está aprobado; el detalle del entorno y de sus etapas requiere consultar la consola de Jenkins autenticándose.
+`PLAYWRIGHT_BROWSERS_PATH` guarda Chromium bajo el directorio de Jenkins. El servidor y el navegador se ejecutan en el agente Linux, que dispone de Python y las dependencias necesarias. Las etapas de instalación y ejecución de Chromium terminaron correctamente en PR-46 #1.
 
-**BASE_URL en CI:** el Jenkinsfile define `BASE_URL = 'http://127.0.0.1:8016'` desde el commit `bdcad27`. Las pruebas utilizan esa dirección para iniciar su servidor temporal. El puerto debe estar libre y el navegador debe poder acceder al servidor desde el mismo entorno. El commit que contiene esta configuración obtuvo un estado exitoso en PR-46 #1. Distintos jobs deben evitar compartir ese puerto al ejecutarse a la vez.
+**BASE_URL en CI:** el entorno del Jenkinsfile define `BASE_URL = 'http://127.0.0.1:8016'`. PyTest inicia en esa dirección su servidor temporal con datos aislados. El puerto debe estar disponible; al ejecutar trabajos distintos en paralelo se deben utilizar puertos diferentes. `disableConcurrentBuilds()` evita concurrencia dentro del mismo job.
 
 ### 5.3 Notificaciones y revisión de fallos
 
 El pipeline configura mensajes de éxito y fallo en `#ci-crowdstarter`, con nombre del trabajo, número de ejecución, rama y enlace al build. En caso de fallo incluye también el acceso a los artefactos.
 
-Para revisar un error se consulta la etapa que falló, su salida de consola, el reporte JUnit/HTML y la captura disponible. Las capturas de la sección 6 muestran mensajes de fallo y éxito del PR #45 y el éxito del PR #46.
+Para revisar un error se consulta la etapa que falló, su salida de consola, el reporte JUnit/HTML y la captura disponible. La sección 6 presenta el fallo de la rama de demostración y PR-50 #1, la recuperación de PR-50 #4 y el éxito de PR-46 #1.
 
 ---
 
 ## 6. Evidencias
 
-### 6.1 Verificaciones locales
+### 6.1 Pipeline y resultados de Jenkins
 
-El 19 de noviembre de 2026 se ejecutaron las pruebas en una copia temporal, con Python 3.13 y Chrome local en modo headless (`--browser-channel chrome`). El código E2E probado coincide con el commit `a378399`; el commit posterior `64089cd` solo modifica la limpieza del pipeline.
+La ejecución **PR-46 #1**, sobre el commit `bdcad27`, completó las etapas de limpieza, instalación de dependencias y navegador, verificación de Django, pruebas y publicación de resultados. El build muestra como causa **Branch indexing** y una duración total de **3 minutos y 1 segundo**.
+
+![Resumen del build PR-46 con commit y artefactos](images/entrega-3/jenkins-pr46-resumen.jpg)
+
+![Etapas aprobadas y envío de notificación Slack](images/entrega-3/jenkins-pr46-etapas.jpg)
+
+El reporte JUnit presenta **165 pruebas aprobadas**, sin fallos ni omisiones: **153 pruebas de aplicación y 12 E2E**. La vista de resultados indica una duración agregada de 2 minutos y 34 segundos; la duración del build también incluye preparación y publicación.
+
+![Reporte Jenkins con 153 pruebas de aplicación y 12 E2E aprobadas](images/entrega-3/jenkins-pr46-165-pruebas.jpg)
+
+Los artefactos publicados son `pytest.xml`, `e2e-junit.xml` y `e2e.html`. El checkout identifica el commit ejecutado y el registro del pipeline muestra las variables `BASE_URL` y `PLAYWRIGHT_BROWSERS_PATH`, junto con la limpieza de `reports/`.
+
+[Ver checkout y commit](images/entrega-3/jenkins-pr46-checkout.jpg) · [Ver variables y limpieza](images/entrega-3/jenkins-variables-limpieza.jpg) · [Abrir artefactos de PR-46 #1](https://chitchat-think-confining.ngrok-free.dev/job/crowdstarter/job/PR-46/1/artifact/reports/).
+
+### 6.2 Ejecución automática
+
+El registro del webhook muestra la recepción del evento de apertura del **PR #45**, la detección del Jenkinsfile y la programación del build. En la rama `feature/entrega-3-e2e-v2`, la ejecución **#1** muestra explícitamente **Push event to branch** como causa de inicio. Estas evidencias demuestran la activación del pipeline a partir de cambios en GitHub.
+
+![Evento de GitHub que programa el build del PR-45](images/entrega-3/jenkins-evento-github-pr45.jpg)
+
+![Build iniciado por push con una prueba E2E fallida](images/entrega-3/jenkins-fallo-push.jpg)
+
+### 6.3 Fallo E2E y recuperación
+
+En el commit [`f3054db`](https://github.com/inf331-grupo-1-crowdstarter/CrowdStarter/commit/f3054db17e78efc8e1abdbfa7847b0e8de240ae6), el caso `test_e2e01_register_and_login` omitió completar la confirmación de contraseña. La validación del formulario impidió el registro y la página permaneció en `/registro/`. La aserción esperaba una redirección a `/login/`, por lo que la prueba falló y Jenkins marcó el build como fallido.
+
+![Detalle de la aserción fallida y dirección BASE_URL](images/entrega-3/jenkins-error-registro.jpg)
+
+![Captura del navegador con confirmación de contraseña vacía](images/entrega-3/e2e-registro-confirmacion-vacia.jpg)
+
+La ejecución conservó los reportes y la captura del caso. Slack notificó el fallo de la rama y de **PR-50 #1**, con enlaces al build y a los artefactos.
+
+![Slack notifica el fallo E2E de la rama y PR-50](images/entrega-3/slack-fallo-e2e.jpg)
+
+La corrección del commit [`76830bb`](https://github.com/inf331-grupo-1-crowdstarter/CrowdStarter/commit/76830bbf6daaa39ac26bfb4992e711c035f586eb) restableció el llenado de `#id_password2`. La [comparación entre ambas revisiones](https://github.com/inf331-grupo-1-crowdstarter/CrowdStarter/compare/f3054db17e78efc8e1abdbfa7847b0e8de240ae6...76830bbf6daaa39ac26bfb4992e711c035f586eb) muestra ese cambio. **PR-50 #4** terminó sin fallos y Slack notificó el éxito. Esta ejecución de recuperación fue iniciada manualmente por una integrante; la automatización por push se acredita con el build anterior.
+
+![PR-50 número 4 aprobado después de corregir el caso](images/entrega-3/jenkins-recuperacion-pr50.jpg)
+
+![Slack confirma la recuperación del PR-50](images/entrega-3/slack-recuperacion-pr50.jpg)
+
+### 6.4 Ejecuciones registradas
+
+| Trabajo | Revisión | Resultado | Inicio registrado |
+|---|---|---|---|
+| [PR-46 #1](https://chitchat-think-confining.ngrok-free.dev/job/crowdstarter/job/PR-46/1/) | `bdcad27` | Éxito; 165 pruebas aprobadas | Indexación de ramas |
+| [feature/entrega-3-e2e-v2 #1](https://chitchat-think-confining.ngrok-free.dev/job/crowdstarter/job/feature%252Fentrega-3-e2e-v2/1/) | `f3054db` | Fallo del caso de registro | Evento push |
+| [PR-50 #4](https://chitchat-think-confining.ngrok-free.dev/job/crowdstarter/job/PR-50/4/) | `76830bb` | Éxito después de la corrección | Inicio manual |
+| [main #4](https://chitchat-think-confining.ngrok-free.dev/job/crowdstarter/job/main/4/) | `3afa261` | Estado exitoso publicado en GitHub | No especificado en el estado de GitHub |
+
+[Registro del estado de main](https://raw.githubusercontent.com/wiki/inf331-grupo-1-crowdstarter/CrowdStarter/images/entrega-3/github-main-estado.json) · [Registro del estado del PR #46](https://raw.githubusercontent.com/wiki/inf331-grupo-1-crowdstarter/CrowdStarter/images/entrega-3/github-pr46-estado.json).
+
+Los enlaces de Jenkins requieren que el servicio y Ngrok estén activos y pueden solicitar autenticación. Las capturas de resultados se conservan en la wiki para su consulta independiente del servidor.
+
+### 6.5 Validación local
+
+Las ejecuciones locales del 19 de noviembre utilizaron Python 3.13 y Chrome en modo headless. Se verificaron tanto BASE_URL explícita como la selección automática del puerto.
 
 | Verificación | Resultado | Duración |
 |---|---|---|
-| `python manage.py check` | Sin problemas detectados | — |
-| E2E con `BASE_URL=http://127.0.0.1:8016` | **12 aprobadas**, sin fallos, errores ni omisiones | 22,97 s |
-| Suite completa sin BASE_URL, con puerto automático | **165 aprobadas**, sin fallos, errores ni omisiones | 62,59 s |
-| Configuraciones inválidas o contradictorias | 7 combinaciones rechazadas correctamente | — |
+| Django `check` | Sin problemas detectados | — |
+| E2E con BASE_URL | 12 aprobadas | 22,97 s |
+| Suite completa con puerto automático | 165 aprobadas | 62,59 s |
 
-**Registros reales:** [JUnit E2E con BASE_URL](https://raw.githubusercontent.com/wiki/inf331-grupo-1-crowdstarter/CrowdStarter/images/entrega-3/e2e-base-url.xml) · [JUnit suite completa](https://raw.githubusercontent.com/wiki/inf331-grupo-1-crowdstarter/CrowdStarter/images/entrega-3/suite-completa.xml).
+[JUnit local E2E](https://raw.githubusercontent.com/wiki/inf331-grupo-1-crowdstarter/CrowdStarter/images/entrega-3/e2e-base-url.xml) · [JUnit local de la suite completa](https://raw.githubusercontent.com/wiki/inf331-grupo-1-crowdstarter/CrowdStarter/images/entrega-3/suite-completa.xml).
 
-Estos resultados corresponden a ejecuciones locales con Chrome. No sustituyen la comprobación de Chromium en el agente Jenkins. Los XML contienen las marcas de tiempo y tiempos de cada caso; el resumen anterior usa la duración mostrada por PyTest.
+### 6.6 Gestión del trabajo en Jira
 
-### 6.2 Ejecuciones de Jenkins
+El trabajo se organizó en el [tablero KAN](https://sebastiancastillollanos13.atlassian.net/jira/software/projects/KAN/boards/1), con tareas priorizadas, responsables y estimaciones en Story Points. Las siete tareas suman **23 SP**. Los estados corresponden a la captura registrada durante el desarrollo.
 
-| Trabajo | Resultado comprobado | Evidencia |
-|---|---|---|
-| **PR-46 #1** | **Éxito** sobre `bdcad275f59318f337048b1cf9bf9b117febdf7a` | Estado `SUCCESS` de `continuous-integration/jenkins/pr-head` en GitHub y mensaje de Slack |
-| **PR-45 #1** | Fallo notificado en Slack | Captura de la sección 6.3; causa pendiente de revisar en los logs |
-| **PR-45 #2** y posteriores visibles | Éxito notificado en Slack | Captura de la sección 6.3; falta vincular la corrección con la causa del fallo anterior |
+| Tarea | Trabajo | SP | Estado registrado |
+|---|---|---|---|
+| [KAN-18](https://sebastiancastillollanos13.atlassian.net/browse/KAN-18) | Implementar 12 pruebas E2E con Playwright | 5 | Finalizado |
+| [KAN-19](https://sebastiancastillollanos13.atlassian.net/browse/KAN-19) | Configurar BASE_URL y validar la suite local | 2 | Finalizado |
+| [KAN-20](https://sebastiancastillollanos13.atlassian.net/browse/KAN-20) | Integrar y verificar E2E en Jenkins | 5 | En curso |
+| [KAN-21](https://sebastiancastillollanos13.atlassian.net/browse/KAN-21) | Reunir evidencia de fallo, recuperación y Slack | 3 | En curso |
+| [KAN-22](https://sebastiancastillollanos13.atlassian.net/browse/KAN-22) | Completar y publicar wiki Entrega 3 | 3 | En curso |
+| [KAN-23](https://sebastiancastillollanos13.atlassian.net/browse/KAN-23) | Grabar y publicar video Entrega 3 | 3 | Por hacer |
+| [KAN-24](https://sebastiancastillollanos13.atlassian.net/browse/KAN-24) | Revisar PR y verificar versión final integrada | 2 | Por hacer |
 
-**Build aprobado:** [PR-46 #1 en Jenkins](https://chitchat-think-confining.ngrok-free.dev/job/crowdstarter/job/PR-46/1/). El acceso requiere autenticación y que Ngrok esté activo.
+![Tablero Kanban de la Entrega 3](images/entrega-3/jira-entrega3-tablero.png)
 
-**Registro del estado consultado en GitHub:** [Resultado del PR #46](https://raw.githubusercontent.com/wiki/inf331-grupo-1-crowdstarter/CrowdStarter/images/entrega-3/github-pr46-estado.json). GitHub registra la actualización de éxito el 19 de noviembre de 2026 a las 19:50:39 UTC (16:50:39 en Santiago).
+![Estimaciones en Story Points](images/entrega-3/jira-estimaciones-sp.jpg)
 
-![Slack confirma que PR-46 número 1 pasó](images/entrega-3/slack-pr46-aprobado.png)
-
-El resultado exitoso corresponde al commit con BASE_URL y limpieza de reportes. No se trasladan los conteos locales al build: faltan la consola y los reportes de Jenkins para documentar su cantidad exacta de pruebas, sus etapas y su causa de inicio. El estado exitoso por sí solo no prueba que el disparador haya sido un evento automático de GitHub.
-
-### 6.3 Notificaciones de Slack disponibles
-
-Las capturas compartidas muestran un fallo de `PR-45 #1` y ejecuciones posteriores aprobadas, incluida `PR-45 #2`, además de resultados exitosos de otras ramas. Confirman la recepción de avisos de éxito y fallo en Slack; todavía falta revisar los logs para atribuir el fallo a una prueba E2E y relacionarlo con su corrección.
-
-![Slack: fallo del PR-45 y ejecuciones posteriores aprobadas](images/entrega-3/slack-fallo-y-exitos.png)
-
-![Slack: notificaciones adicionales de ejecuciones aprobadas](images/entrega-3/slack-exitos-adicionales.png)
-
-Estas dos capturas corresponden a ejecuciones anteriores al PR #46. Sus enlaces usan `localhost:8080`, que solo funciona en el equipo donde corre Jenkins. El enlace mediante Ngrok al PR #46 se incluye en la sección 6.2.
-
-### 6.4 Capturas para completar
-
-Se incorporarán aquí las capturas reales de esta entrega, con su fecha, commit y enlace al build:
-
-- Pipeline completo con la etapa E2E y el resumen de pruebas.
-- Fallo controlado y captura generada por el caso fallido.
-- Ejecución exitosa después de la corrección.
-
-Las notificaciones de Slack, el estado del PR #46 en GitHub y el tablero Jira con sus estimaciones en SP ya se incluyen en esta página.
-
-No se reutilizan las capturas de la Entrega 2 como evidencia de estas pruebas E2E.
+La versión final se concentra en `main`. El trabajo se realizó mediante ramas y Pull Requests. Para esta entrega se adaptó el flujo anterior y `develop` dejó de utilizarse como rama de integración.
 
 ---
 
 ## 7. Problemas encontrados y soluciones
 
-| Problema | Solución o estado |
+| Problema | Solución aplicada |
 |---|---|
-| El reporte guardado del 17 de noviembre muestra 11 casos aprobados y uno fallido por omitir la confirmación de contraseña | El código actual completa ambos campos y la nueva ejecución local aprobó los 12 casos. El reporte anterior no se presenta como resultado de la versión actual |
-| La dirección del servidor no se podía elegir con BASE_URL | Se incorporó lectura y validación de la variable, conservando la base temporal y el puerto automático cuando no se define |
-| Posible publicación de resultados antiguos si un build falla antes de ejecutar las pruebas | Se agregó una etapa inicial que limpia `reports/`; el commit que la incluye tiene un build aprobado en PR-46 #1 |
-| El entorno restringido de la revisión impedía iniciar Chrome | La comprobación se repitió en el entorno local con permiso para iniciar el navegador y terminó correctamente |
-| Jenkins no estaba accesible mediante la dirección documentada de Ngrok | El servicio volvió a estar accesible y PR-46 #1 aprobó. La consulta de logs sigue requiriendo autenticación |
+| El caso de registro no completaba la confirmación de contraseña | Se restauró el llenado de `#id_password2`; Jenkins pasó de un build fallido a una ejecución aprobada |
+| La dirección del servidor de pruebas no se configuraba por variable de entorno | Se incorporó la lectura y validación de BASE_URL y su definición en Jenkins, conservando datos temporales |
+| Los reportes de una ejecución anterior podían permanecer en el workspace | Se agregó una etapa inicial que limpia `reports/` antes de generar resultados nuevos |
+| Los enlaces de Slack utilizaban localhost y solo funcionaban en el equipo de Jenkins | En las notificaciones de la demostración y en esta documentación se utiliza la dirección pública de Ngrok |
+| Las ramas main y develop habían acumulado diferencias | La integración final se concentró en main mediante el PR #49 y se verificó su estado exitoso en Jenkins |
 
 ---
 
-## 8. Pendientes / mejoras futuras
+## 8. Limitaciones y mejoras futuras
 
-### 8.1 Video de la entrega
+Jenkins depende de la disponibilidad del equipo anfitrión y del túnel Ngrok. Un agente permanente permitiría mantener accesibles los builds y atender eventos sin depender de ese equipo.
 
-**Pendiente de incorporar el enlace al video de Entrega 3.**
-
-El video debe explicar la herramienta y su configuración, mostrar uno o dos flujos de navegador, el inicio automático de Jenkins, los reportes, un fallo controlado con su recuperación y las notificaciones a Slack. También debe describir los problemas encontrados y cómo se resolvieron.
-
-### 8.2 Control de versiones
-
-La configuración de BASE_URL y la limpieza de reportes se publicaron en la rama `feature/e2e-base-url`, mediante los commits `a378399` y `64089cd`. El commit `bdcad27` añade explícitamente BASE_URL al entorno del Jenkinsfile. El [PR #46](https://github.com/inf331-grupo-1-crowdstarter/CrowdStarter/pull/46) propone integrarlos en `develop`.
-
-El flujo del proyecto utiliza `develop` para desarrollar y revisar funcionalidades y `main` para integrarlas. Antes de cerrar la entrega falta verificar la versión final integrada y su ejecución en Jenkins.
-
-### 8.3 Seguimiento con Kanban
-
-Las siete tareas de la entrega están registradas en el [tablero KAN](https://sebastiancastillollanos13.atlassian.net/jira/software/projects/KAN/boards/1). La captura compartida muestra los siguientes estados; se conserva lo observado sin dar por terminadas tareas que continúan abiertas.
-
-| Tarea | Trabajo | Estado en la captura | SP |
-|---|---|---|---|
-| [KAN-18](https://sebastiancastillollanos13.atlassian.net/browse/KAN-18) | Implementar 12 pruebas E2E con Playwright | Finalizado | 5 |
-| [KAN-19](https://sebastiancastillollanos13.atlassian.net/browse/KAN-19) | Configurar BASE_URL y validar la suite local | Finalizado | 2 |
-| [KAN-20](https://sebastiancastillollanos13.atlassian.net/browse/KAN-20) | Integrar y verificar E2E en Jenkins | En curso | 5 |
-| [KAN-21](https://sebastiancastillollanos13.atlassian.net/browse/KAN-21) | Reunir evidencia de fallo, recuperación y Slack | En curso | 3 |
-| [KAN-22](https://sebastiancastillollanos13.atlassian.net/browse/KAN-22) | Completar y publicar wiki Entrega 3 | En curso | 3 |
-| [KAN-23](https://sebastiancastillollanos13.atlassian.net/browse/KAN-23) | Grabar y publicar video Entrega 3 | Por hacer | 3 |
-| [KAN-24](https://sebastiancastillollanos13.atlassian.net/browse/KAN-24) | Revisar PR y verificar versión final integrada | Por hacer | 2 |
-
-![Tablero Jira: siete tareas de la Entrega 3](images/entrega-3/jira-entrega3-tablero.png)
-
-Las siete tareas tienen estimaciones registradas en **Story Points (SP)**, con un total de **23 SP**. La siguiente captura muestra los valores y estados de KAN-18 a KAN-24. Los SP representan una estimación relativa, no horas trabajadas. Los enlaces a Jira pueden requerir acceso al proyecto.
-
-![Estimaciones en Story Points de KAN-18 a KAN-24](images/entrega-3/jira-estimaciones-sp.jpg)
-
-### 8.4 Verificaciones para cerrar la entrega
-
-- Conservar los logs y reportes del build aprobado y verificar su causa de inicio automático.
-- Relacionar el fallo de PR-45 #1 con una prueba E2E y la corrección de un build posterior.
-- Actualizar el tablero al cerrar cada tarea.
-- Grabar y publicar el video obligatorio y añadir su enlace.
-- Integrar los cambios mediante revisión y verificar el commit final entregado.
+La suite utiliza Chromium en CI y un puerto local configurado. Como mejoras futuras se consideran ejecutar en otros navegadores, ampliar los casos negativos y utilizar puertos independientes si se habilita concurrencia entre distintos trabajos.
