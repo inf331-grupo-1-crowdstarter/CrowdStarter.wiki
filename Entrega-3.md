@@ -252,19 +252,21 @@ Las ejecuciones locales del 19 de noviembre utilizaron Python 3.13 y Chrome en m
 
 ### 6.6 Gestión del trabajo en Jira
 
-El trabajo se organizó en el [tablero KAN](https://sebastiancastillollanos13.atlassian.net/jira/software/projects/KAN/boards/1), con tareas priorizadas, responsables y estimaciones en Story Points. Las siete tareas suman **23 SP**. Los estados corresponden a la captura registrada durante el desarrollo.
+El trabajo se organizó en el [tablero KAN](https://sebastiancastillollanos13.atlassian.net/jira/software/projects/KAN/boards/1), con tareas priorizadas, responsables y estimaciones en Story Points. Las siete tareas suman **23 SP**. La captura final del tablero muestra las siete tareas en **Finalizado**, sin tareas por hacer ni en curso.
 
 | Tarea | Trabajo | SP | Estado registrado |
 |---|---|---|---|
 | [KAN-18](https://sebastiancastillollanos13.atlassian.net/browse/KAN-18) | Implementar 12 pruebas E2E con Playwright | 5 | Finalizado |
 | [KAN-19](https://sebastiancastillollanos13.atlassian.net/browse/KAN-19) | Configurar BASE_URL y validar la suite local | 2 | Finalizado |
-| [KAN-20](https://sebastiancastillollanos13.atlassian.net/browse/KAN-20) | Integrar y verificar E2E en Jenkins | 5 | En curso |
-| [KAN-21](https://sebastiancastillollanos13.atlassian.net/browse/KAN-21) | Reunir evidencia de fallo, recuperación y Slack | 3 | En curso |
-| [KAN-22](https://sebastiancastillollanos13.atlassian.net/browse/KAN-22) | Completar y publicar wiki Entrega 3 | 3 | En curso |
-| [KAN-23](https://sebastiancastillollanos13.atlassian.net/browse/KAN-23) | Grabar y publicar video Entrega 3 | 3 | Por hacer |
-| [KAN-24](https://sebastiancastillollanos13.atlassian.net/browse/KAN-24) | Revisar PR y verificar versión final integrada | 2 | Por hacer |
+| [KAN-20](https://sebastiancastillollanos13.atlassian.net/browse/KAN-20) | Integrar y verificar E2E en Jenkins | 5 | Finalizado |
+| [KAN-21](https://sebastiancastillollanos13.atlassian.net/browse/KAN-21) | Reunir evidencia de fallo, recuperación y Slack | 3 | Finalizado |
+| [KAN-22](https://sebastiancastillollanos13.atlassian.net/browse/KAN-22) | Completar y publicar wiki Entrega 3 | 3 | Finalizado |
+| [KAN-23](https://sebastiancastillollanos13.atlassian.net/browse/KAN-23) | Grabar y publicar video Entrega 3 | 3 | Finalizado |
+| [KAN-24](https://sebastiancastillollanos13.atlassian.net/browse/KAN-24) | Revisar PR y verificar versión final integrada | 2 | Finalizado |
 
 ![Tablero Kanban de la Entrega 3](images/entrega-3/jira-entrega3-tablero.png)
+
+La siguiente captura, registrada durante el desarrollo, respalda las estimaciones en Story Points; sus estados son anteriores al cierre mostrado arriba.
 
 ![Estimaciones en Story Points](images/entrega-3/jira-estimaciones-sp.jpg)
 
