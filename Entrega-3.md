@@ -233,9 +233,8 @@ Se incorporarán aquí las capturas reales de esta entrega, con su fecha, commit
 - Pipeline completo con la etapa E2E y el resumen de pruebas.
 - Fallo controlado y captura generada por el caso fallido.
 - Ejecución exitosa después de la corrección.
-- Vista de las estimaciones en Story Points de las tareas de Jira.
 
-Las notificaciones de Slack, el estado del PR #46 en GitHub y el tablero Jira ya se incluyen en esta página.
+Las notificaciones de Slack, el estado del PR #46 en GitHub y el tablero Jira con sus estimaciones en SP ya se incluyen en esta página.
 
 No se reutilizan las capturas de la Entrega 2 como evidencia de estas pruebas E2E.
 
@@ -271,24 +270,26 @@ El flujo del proyecto utiliza `develop` para desarrollar y revisar funcionalidad
 
 Las siete tareas de la entrega están registradas en el [tablero KAN](https://sebastiancastillollanos13.atlassian.net/jira/software/projects/KAN/boards/1). La captura compartida muestra los siguientes estados; se conserva lo observado sin dar por terminadas tareas que continúan abiertas.
 
-| Tarea | Trabajo | Estado en la captura |
-|---|---|---|
-| [KAN-18](https://sebastiancastillollanos13.atlassian.net/browse/KAN-18) | Implementar 12 pruebas E2E con Playwright | Finalizado |
-| [KAN-19](https://sebastiancastillollanos13.atlassian.net/browse/KAN-19) | Configurar BASE_URL y validar la suite local | Finalizado |
-| [KAN-20](https://sebastiancastillollanos13.atlassian.net/browse/KAN-20) | Integrar y verificar E2E en Jenkins | En curso |
-| [KAN-21](https://sebastiancastillollanos13.atlassian.net/browse/KAN-21) | Reunir evidencia de fallo, recuperación y Slack | En curso |
-| [KAN-22](https://sebastiancastillollanos13.atlassian.net/browse/KAN-22) | Completar y publicar wiki Entrega 3 | En curso |
-| [KAN-23](https://sebastiancastillollanos13.atlassian.net/browse/KAN-23) | Grabar y publicar video Entrega 3 | Por hacer |
-| [KAN-24](https://sebastiancastillollanos13.atlassian.net/browse/KAN-24) | Revisar PR y verificar versión final integrada | Por hacer |
+| Tarea | Trabajo | Estado en la captura | SP |
+|---|---|---|---|
+| [KAN-18](https://sebastiancastillollanos13.atlassian.net/browse/KAN-18) | Implementar 12 pruebas E2E con Playwright | Finalizado | 5 |
+| [KAN-19](https://sebastiancastillollanos13.atlassian.net/browse/KAN-19) | Configurar BASE_URL y validar la suite local | Finalizado | 2 |
+| [KAN-20](https://sebastiancastillollanos13.atlassian.net/browse/KAN-20) | Integrar y verificar E2E en Jenkins | En curso | 5 |
+| [KAN-21](https://sebastiancastillollanos13.atlassian.net/browse/KAN-21) | Reunir evidencia de fallo, recuperación y Slack | En curso | 3 |
+| [KAN-22](https://sebastiancastillollanos13.atlassian.net/browse/KAN-22) | Completar y publicar wiki Entrega 3 | En curso | 3 |
+| [KAN-23](https://sebastiancastillollanos13.atlassian.net/browse/KAN-23) | Grabar y publicar video Entrega 3 | Por hacer | 3 |
+| [KAN-24](https://sebastiancastillollanos13.atlassian.net/browse/KAN-24) | Revisar PR y verificar versión final integrada | Por hacer | 2 |
 
 ![Tablero Jira: siete tareas de la Entrega 3](images/entrega-3/jira-entrega3-tablero.png)
 
-El equipo eligió Story Points para estimar. Los valores no son visibles en esta captura; falta una vista del campo de estimación para documentarlos. Los enlaces a Jira pueden requerir acceso al proyecto.
+Las siete tareas tienen estimaciones registradas en **Story Points (SP)**, con un total de **23 SP**. La siguiente captura muestra los valores y estados de KAN-18 a KAN-24. Los SP representan una estimación relativa, no horas trabajadas. Los enlaces a Jira pueden requerir acceso al proyecto.
+
+![Estimaciones en Story Points de KAN-18 a KAN-24](images/entrega-3/jira-estimaciones-sp.jpg)
 
 ### 8.4 Verificaciones para cerrar la entrega
 
 - Conservar los logs y reportes del build aprobado y verificar su causa de inicio automático.
 - Relacionar el fallo de PR-45 #1 con una prueba E2E y la corrección de un build posterior.
-- Incorporar una vista de las estimaciones en SP y actualizar el tablero al cerrar cada tarea.
+- Actualizar el tablero al cerrar cada tarea.
 - Grabar y publicar el video obligatorio y añadir su enlace.
 - Integrar los cambios mediante revisión y verificar el commit final entregado.
