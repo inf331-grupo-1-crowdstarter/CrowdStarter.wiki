@@ -289,3 +289,7 @@ La versión final se concentra en `main`. El trabajo se realizó mediante ramas 
 Jenkins depende de la disponibilidad del equipo anfitrión y del túnel Ngrok. Un agente permanente permitiría mantener accesibles los builds y atender eventos sin depender de ese equipo.
 
 La suite utiliza Chromium en CI y un puerto local configurado. Como mejoras futuras se consideran ejecutar en otros navegadores, ampliar los casos negativos y utilizar puertos independientes si se habilita concurrencia entre distintos trabajos.
+
+## 9. Video de la entrega 3
+
+[Video entrega 3](https://www.youtube.com/watch?v=ttftx-6z37I)
