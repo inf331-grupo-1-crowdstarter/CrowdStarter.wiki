@@ -94,7 +94,7 @@ En PowerShell, la activación del entorno es:
 .\.venv\Scripts\Activate.ps1
 ```
 
-En Linux, si faltan bibliotecas del sistema para Chromium, deben instalarse en el equipo o la imagen de Jenkins. Un administrador puede prepararlas con `python -m playwright install-deps chromium`.
+En Linux, si faltan bibliotecas del sistema para Chromium, deben instalarse en el equipo o la imagen de Jenkins. Un admin puede prepararlas con `python -m playwright install-deps chromium`.
 
 ### 4.2 Verificaciones y pruebas
 
@@ -134,8 +134,6 @@ Remove-Item Env:BASE_URL
 ```
 
 Sin la variable, se utiliza un puerto libre automáticamente. Si se define, admite HTTP, `localhost` o `127.0.0.1`, y un puerto explícito entre 1 y 65535. El puerto debe estar libre; si está ocupado, las pruebas fallan al iniciar su servidor.
-
-Esta implementación configura el servidor aislado de PyTest; no conecta las fixtures con una aplicación ya desplegada. El navegador y el servidor deben poder comunicarse en el mismo entorno local. Tampoco se deben definir direcciones contradictorias mediante `--liveserver` o `DJANGO_LIVE_TEST_SERVER_ADDRESS`.
 
 ### 4.4 Reportes y capturas
 
